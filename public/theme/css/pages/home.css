@@ -153,8 +153,8 @@
             gap:10px;padding:11px 0;
         }
         .tl-date{
-            font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-            font-size:12px;color:var(--m-muted);padding-top:2px;
+            font-family:system-ui,-apple-system,"PingFang SC",sans-serif;
+            font-size:14px;color:var(--m-muted);padding-top:2px;
         }
         .tl-body{min-width:0}
         .tl-title{
