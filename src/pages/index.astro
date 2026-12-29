@@ -48,7 +48,6 @@ const songsAttr = JSON.stringify(HOME_SONGS)
             return (
               <div class="tl-item is-post home-article-item">
                 <span class="tl-date">{String(d.getMonth() + 1).padStart(2, '0')}/{String(d.getDate()).padStart(2, '0')}</span>
-                <span class="tl-rail"><span class="tl-dot"></span></span>
                 <div class="tl-body">
                   <a class="tl-title" href={`/${post.data.cid}.html`}>{post.data.title}</a>
                 </div>

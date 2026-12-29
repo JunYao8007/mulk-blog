@@ -149,25 +149,13 @@
             margin:0 0 8px;font-size:12px;letter-spacing:.1em;color:var(--m-muted);
         }
         .tl-item{
-            position:relative;display:grid;grid-template-columns:44px 14px minmax(0,1fr);
+            display:grid;grid-template-columns:44px minmax(0,1fr);
             gap:10px;padding:11px 0;
         }
-        .tl-item::before{
-            content:"";position:absolute;left:61px;top:0;bottom:0;
-            width:1px;background:var(--m-line);
-        }
-        .tl-month + .tl-item::before{top:21px}
-        .tl-item:last-child::before{bottom:calc(100% - 21px)}
         .tl-date{
             font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
             font-size:12px;color:var(--m-muted);padding-top:2px;
         }
-        .tl-rail{position:relative;display:flex;justify-content:center}
-        .tl-dot{
-            position:relative;z-index:1;width:8px;height:8px;margin-top:6px;
-            border-radius:50%;background:#d4d4d8;
-        }
-        .tl-item.is-post .tl-dot{background:var(--m-accent)}
         .tl-body{min-width:0}
         .tl-title{
             display:block;font-size:14px;line-height:1.6;color:var(--m-ink);
@@ -189,9 +177,6 @@
         }
         .dark .tl-thumb{border-color:#3f3f46}
         .dark .about2-right{border-color:#3f3f46}
-        .dark .tl-item::before{background:#3f3f46}
-        .dark .tl-dot{background:#52525b}
-        .dark .tl-item.is-post .tl-dot{background:var(--m-accent)}
 
         .about2-note{
             min-width:0; color:var(--m-ink-2); font-size:14px; line-height:1.7;
@@ -204,26 +189,18 @@
             .home-hero-title{ font-size:38px; }
             .home-listening{ font-size:12px; gap:6px; }
             .about2-right{ margin-top:22px; padding-top:18px; }
-            .tl-item{ grid-template-columns:40px 14px minmax(0,1fr); gap:8px; }
-            .tl-item::before{ left:55px; }
+            .tl-item{ grid-template-columns:40px minmax(0,1fr); gap:8px; }
             .tl-thumb{ width:40px; height:40px; }
         }
     @media(max-width:600px){
     }
 
-/* 去掉 meta 后，让圆点与文章标题垂直居中对齐 */
-.tl-dot{margin-top:7px}
-
 /* 时间线字号统一：辅助文字统一 12px 灰色系，「文 章」14px 黑色，文章标题 14px 深色突出 */
 .tl-head b{ font-size:14px; font-weight:600; color:var(--m-ink); letter-spacing:2px; }
 
-/* 无月份分组后，首条竖线从圆点处开始 */
-.home-timeline .tl-item:first-of-type::before{ top:21px; }
-
-/* 日期、圆点、标题垂直居中对齐 */
+/* 日期与标题垂直居中对齐 */
 .tl-item{ align-items:center; }
 .tl-date{ padding-top:0; }
-.tl-dot{ margin-top:0; }
 /* 「查看全部」移到文章列表末尾，与标题列左对齐 */
 .tl-more{ padding-left:0; margin-top:6px; }
 .tl-more .home-posts-all{ margin-left:0; font-size:13px; }
