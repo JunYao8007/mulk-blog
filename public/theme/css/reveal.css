@@ -1,0 +1,27 @@
+/* 轻量列表入场动画：只作用于文章列表，不影响交互区 */
+html.mulk-reveal:not(.mulk-reveal-fallback) .reveal-item{
+  opacity:0;
+  transform:translateY(10px);
+  transition:none;
+}
+html.mulk-reveal:not(.mulk-reveal-fallback) .reveal-item.is-in{
+  opacity:1;
+  transform:none;
+  transition:opacity .42s cubic-bezier(.22,.72,.2,1),
+             transform .42s cubic-bezier(.22,.72,.2,1);
+  transition-delay:var(--reveal-delay,0ms);
+}
+html.mulk-reveal-fallback .reveal-item,
+html.mulk-reveal-fallback .reveal-item.is-in{
+  opacity:1;
+  transform:none;
+  transition:none;
+}
+@media(prefers-reduced-motion:reduce){
+  html.mulk-reveal:not(.mulk-reveal-fallback) .reveal-item,
+  html.mulk-reveal:not(.mulk-reveal-fallback) .reveal-item.is-in{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+}

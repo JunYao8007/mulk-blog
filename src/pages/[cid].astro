@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((entry) => ({
+    params: { cid: String(entry.data.cid) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const cnDateTime = (d: Date) => {
+  const s = new Date(d.getTime() + 8 * 3600 * 1000).toISOString();
+  return `${s.slice(0, 10)} ${s.slice(11, 16)}`;
+};
+const isoDate = new Date(entry.data.date.getTime() + 8 * 3600 * 1000).toISOString();
+---
+
+<BaseLayout
+  title={entry.data.title}
+  isArticle={true}
+  pageCss={[
+    '/theme/assets/markdown/github-markdown-light.css?v=20261127b',
+    '/theme/css/post.css?v=20261229b',
+  ]}
+>
+  <div id="pjax-main" class="pt-10 px-5 mx-auto max-w-screen-sm pb-4">
+    <h1 class="text-black dark:text-zinc-100 text-2xl text-left animate-fade-in-up mb-3">{entry.data.title}</h1>
+
+    <div class="pb-6 text-left animate-fade-in-up">
+      <p class="text-xs text-zinc-400 text-left">
+        撰于 <time class="mr-2" datetime={isoDate} itemprop="datePublished">{cnDateTime(entry.data.date)}</time>
+        <span>阅读 {entry.data.views}</span>
+      </p>
+    </div>
+
+    <div class="mb-8 pt-10" itemscope itemtype="http://schema.org/BlogPosting">
+      <article class="markdown-body animate-fade-in-up" itemprop="articleBody" id="markdown-content">
+        <Content />
+      </article>
+    </div>
+  </div>
+</BaseLayout>

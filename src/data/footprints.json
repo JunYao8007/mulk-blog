@@ -1,0 +1,137 @@
+[
+    {
+        "code": "qingdao",
+        "name": "青岛",
+        "region": "山东",
+        "year": 1995,
+        "month": 12,
+        "lat": 36.07,
+        "lng": 120.38
+    },
+    {
+        "code": "rizhao",
+        "name": "日照",
+        "region": "山东",
+        "year": 2013,
+        "month": 3,
+        "lat": 35.42,
+        "lng": 119.53
+    },
+    {
+        "code": "weifang",
+        "name": "潍坊",
+        "region": "山东",
+        "year": 2014,
+        "month": 7,
+        "lat": 36.71,
+        "lng": 119.16
+    },
+    {
+        "code": "jinan",
+        "name": "济南",
+        "region": "山东",
+        "year": 2014,
+        "month": 9,
+        "lat": 36.65,
+        "lng": 117
+    },
+    {
+        "code": "heze",
+        "name": "菏泽",
+        "region": "山东",
+        "year": 2017,
+        "month": 5,
+        "lat": 35.23,
+        "lng": 115.48
+    },
+    {
+        "code": "liaocheng",
+        "name": "聊城",
+        "region": "山东",
+        "year": 2019,
+        "month": 8,
+        "lat": 36.46,
+        "lng": 115.99
+    },
+    {
+        "code": "weihai",
+        "name": "威海",
+        "region": "山东",
+        "year": 2023,
+        "month": 5,
+        "lat": 37.51,
+        "lng": 122.12
+    },
+    {
+        "code": "taishan",
+        "name": "泰山",
+        "region": "山东",
+        "year": 2023,
+        "month": 8,
+        "lat": 36.25,
+        "lng": 117.1
+    },
+    {
+        "code": "nanjing",
+        "name": "南京",
+        "region": "江苏",
+        "year": 2024,
+        "month": 3,
+        "lat": 32.06,
+        "lng": 118.8
+    },
+    {
+        "code": "yantai",
+        "name": "烟台",
+        "region": "山东",
+        "year": 2024,
+        "month": 4,
+        "lat": 37.46,
+        "lng": 121.45
+    },
+    {
+        "code": "dalian",
+        "name": "大连",
+        "region": "辽宁",
+        "year": 2024,
+        "month": 5,
+        "lat": 38.91,
+        "lng": 121.61
+    },
+    {
+        "code": "zibo",
+        "name": "淄博",
+        "region": "山东",
+        "year": 2025,
+        "month": 8,
+        "lat": 36.81,
+        "lng": 118.05
+    },
+    {
+        "code": "wuhan",
+        "name": "武汉",
+        "region": "湖北",
+        "year": 2026,
+        "month": 1,
+        "lat": 30.59,
+        "lng": 114.31
+    },
+    {
+        "code": "beijing",
+        "name": "北京",
+        "region": "北京",
+        "year": 2026,
+        "month": 3,
+        "lat": 40.44,
+        "lng": 116.56
+    },
+    {
+        "code": "zhucheng",
+        "name": "诸城",
+        "region": "山东",
+        "year": 2026,
+        "month": 9,
+        "lat": 35.99,
+        "lng": 119.41
+    }
+]

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404" pageCss={['/theme/css/pages/404.css']}>
+  <main id="pjax-main" class="px-4 mx-auto max-w-screen-sm">
+    <section class="nf">
+      <div class="nf-art">
+        <span class="nf-digit" aria-hidden="true">4</span>
+        <span class="nf-critter" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <path class="nf-hair" d="M31 44c1-17 12-26 29-26s28 9 29 26l-6 12H37z"></path>
+            <circle class="nf-skin" cx="30" cy="56" r="6"></circle>
+            <circle class="nf-skin" cx="90" cy="56" r="6"></circle>
+            <path class="nf-shirt" d="M17 119c3-24 17-36 43-36s40 12 43 36z"></path>
+            <path class="nf-tie" d="M60 84l-6 8 6 27 6-27z"></path>
+            <rect class="nf-paper" x="27" y="24" width="66" height="76" rx="1"></rect>
+            <text class="nf-news-text nf-head" x="60" y="40" text-anchor="middle">OH NO!</text>
+            <text class="nf-news-text nf-sub" x="60" y="49" text-anchor="middle">IT'S 404</text>
+            <rect class="nf-line" x="33" y="55" width="24" height="1.6"></rect>
+            <rect class="nf-line" x="63" y="55" width="24" height="1.6"></rect>
+            <rect class="nf-line" x="33" y="60" width="22" height="1.6"></rect>
+            <rect class="nf-line" x="63" y="60" width="26" height="1.6"></rect>
+            <rect class="nf-line" x="33" y="65" width="25" height="1.6"></rect>
+            <rect class="nf-line" x="63" y="65" width="21" height="1.6"></rect>
+            <rect class="nf-line" x="33" y="70" width="19" height="1.6"></rect>
+            <rect class="nf-line" x="63" y="70" width="25" height="1.6"></rect>
+            <rect class="nf-chart" x="63" y="85" width="4" height="7"></rect>
+            <rect class="nf-chart" x="69" y="81" width="4" height="11"></rect>
+            <rect class="nf-chart" x="75" y="83" width="4" height="9"></rect>
+            <rect class="nf-chart" x="81" y="77" width="4" height="15"></rect>
+            <path class="nf-line" d="M33 88h24M33 93h20M33 98h24"></path>
+            <path class="nf-hand" d="M27 57c-6-1-10 2-10 7s4 9 11 9c3 0 5-2 5-5V61c0-3-2-4-6-4z"></path>
+            <path class="nf-hand" d="M93 57c6-1 10 2 10 7s-4 9-11 9c-3 0-5-2-5-5V61c0-3 2-4 6-4z"></path>
+          </svg>
+        </span>
+        <span class="nf-digit" aria-hidden="true">4</span>
+      </div>
+
+      <p class="nf-kicker">PAGE NOT FOUND</p>
+      <h1 class="nf-title">走丢了也没关系</h1>
+      <p class="nf-desc">这个页面大概去喝咖啡了。<br />要不，先回首页坐坐？</p>
+
+      <div class="nf-actions">
+        <a class="nf-primary" href="/">回到首页</a>
+        <a class="nf-secondary" href="/blog/">看看文章</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import footprints from '../data/footprints.json';
+
+const firstYear = footprints[0].year;
+const lastYear = footprints[footprints.length - 1].year;
+const latest = footprints[footprints.length - 1];
+const latestDate = `${latest.year}.${String(latest.month).padStart(2, '0')}`;
+const json = JSON.stringify(footprints).replace(/</g, '\\u003c').replace(/&/g, '\\u0026');
+---
+
+<BaseLayout title="地图" pageCss={['/theme/css/pages/map.css']}>
+  <div class="fp-page">
+    <div class="fp-top">
+      <span>TRAVEL FOOTPRINT</span>
+      <span>{firstYear} — {lastYear}</span>
+    </div>
+
+    <header class="fp-head">
+      <h1 class="fp-title">我去过的地方<span class="fp-accent">.</span></h1>
+    </header>
+
+    <section class="fp-map" aria-label="足迹地球">
+      <div class="fp-stage">
+        <div class="glb fp-globe" data-layout="side">
+          <canvas class="glb-canvas" aria-hidden="true"></canvas>
+          <span class="glb-pin" aria-hidden="true"><span class="glb-pin__head"></span></span>
+          <div class="glb-dial" role="listbox" tabindex="0" aria-label="去过的城市">
+            {Array.from({ length: 25 }, (_, i) => (
+              <span id={`fp-opt-${i}`} class="glb-opt" role="option" aria-selected="false"></span>
+            ))}
+          </div>
+          <span class="glb-bracket glb-bracket--open" aria-hidden="true">[</span>
+          <span class="glb-bracket glb-bracket--close" aria-hidden="true">]</span>
+        </div>
+      </div>
+      <div class="fp-selected" aria-live="polite">
+        <span class="fp-selected-date">{latestDate}</span>
+        <strong class="fp-selected-name">{latest.name}</strong>
+        <span class="fp-selected-meta">{latest.region} · 第 {footprints.length} 站</span>
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="fp-data" set:html={json} />
+  <script is:inline src="/theme/assets/footprint/globe.js?v=20261224b" defer></script>
+</BaseLayout>

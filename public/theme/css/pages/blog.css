@@ -1,0 +1,48 @@
+/* ===== 我的一句话（尺寸与首页随手记板块一致） ===== */
+      .my-quote { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 1.75rem; }
+      .my-quote-avatar { position: relative; flex: none; margin-top: 2px; }
+      .my-quote-avatar img {
+          width: 32px; height: 32px; border-radius: 6px;
+          object-fit: cover; display: block; border: 1px solid #eee;
+      }
+      .my-quote-badge {
+          position: absolute; right: -4px; bottom: -4px;
+          width: 14px; height: 14px;
+          display: flex; align-items: center; justify-content: center;
+      }
+      .my-quote-body { flex: 1; min-width: 0; }
+      .my-quote-meta { display: flex; align-items: baseline; gap: 8px; }
+      .my-quote-name { font-size: 14px; font-weight: 600; color: #111; }
+      .my-quote-date { font-size: 11px; color: #aaa; }
+      .my-quote-text {
+          margin-top: 3px;
+          font-size: 14px; color: #444; line-height: 1.9;
+          display: -webkit-box; -webkit-box-orient: vertical;
+          -webkit-line-clamp: 3; line-clamp: 3;
+          overflow: hidden; word-break: break-word;
+      }
+/* ===== 文章页区块标题：小号字距标签 + 细线，两处共用 ===== */
+      .blog-sec-head { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+      .blog-sec-head .sec-title { flex: none; margin: 0; font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: .14em; color: #6b7280; }
+      .blog-sec-head .sec-line { flex: 1; height: 1px; background: #eef0f2; }
+      .blog-sec-head .sec-meta { flex: none; font-size: 12px; line-height: 1.4; letter-spacing: .02em; color: #9ca3af; }
+/* ===== 文章热力图（小正方形格子组成的长条） ===== */
+      .heat-map { margin: 0 0 1.75rem; }
+      .heat-grid { display: flex; gap: 3px; width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+      .heat-grid::-webkit-scrollbar { display: none; }
+      .heat-col { flex: none; display: flex; flex-direction: column; gap: 3px; }
+      .heat-cell { width: 8px; height: 8px; border-radius: 2px; background: #ebedf0; position: relative; cursor: default; }
+      .heat-cell.l1 { background: #9be9a8; }
+      .heat-cell.l2 { background: #40c463; }
+      .heat-cell.l3 { background: #30a14e; }
+      .heat-cell.l4 { background: #216e39; }
+      .heat-foot { display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 10px; font-size: 11px; color: #aaa; }
+      .heat-foot i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+      /* 悬浮提示 */
+      .heat-tip {
+          position: fixed; z-index: 9999; pointer-events: none;
+          padding: 5px 10px; font-size: 12px; white-space: nowrap;
+          color: #fff; background: rgba(17,17,17,.9); border-radius: 6px;
+          opacity: 0; transform: translate(-50%, -6px); transition: opacity .15s ease;
+      }
+      .heat-tip.show { opacity: 1; }

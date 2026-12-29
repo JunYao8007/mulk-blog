@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { HOME_SONGS } from '../consts';
+
+const posts = (await getCollection('posts'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 10);
+
+const songsAttr = JSON.stringify(HOME_SONGS)
+  .replace(/&/g, '\\u0026')
+  .replace(/</g, '\\u003c')
+  .replace(/>/g, '\\u003e')
+  .replace(/'/g, '\\u0027');
+---
+
+<BaseLayout pageCss={['/theme/css/pages/home.css']}>
+  <main id="pjax-main" class="content-wrap">
+    <section class="about2">
+      <div class="home-hero">
+        <h1 class="home-hero-title"><span class="hero-j">J</span>unyao<span>.</span></h1>
+        <a
+          class="home-listening"
+          href={HOME_SONGS[0].url}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-songs={songsAttr}
+        >
+          <span class="home-listening-lead">Listening to</span>
+          <span class="home-listening-stack">
+            <span class="home-listening-song">
+              <img src={HOME_SONGS[0].art} alt="" />
+              <span class="home-listening-title">{HOME_SONGS[0].title}</span>
+              <span class="home-listening-artist">{HOME_SONGS[0].artist}</span>
+            </span>
+          </span>
+        </a>
+        <p class="home-hero-desc">造价工程师 <br />热爱极简主义 探索 公路车 长板 🗿<a href="/map.html">逛博物馆</a></p>
+      </div>
+
+      <div class="about2-right home-timeline">
+        <div class="tl-head">
+          <b>文 章</b>
+        </div>
+        {
+          posts.map((post) => {
+            const d = post.data.date;
+            return (
+              <div class="tl-item is-post home-article-item">
+                <span class="tl-date">{String(d.getMonth() + 1).padStart(2, '0')}/{String(d.getDate()).padStart(2, '0')}</span>
+                <span class="tl-rail"><span class="tl-dot"></span></span>
+                <div class="tl-body">
+                  <a class="tl-title" href={`/${post.data.cid}.html`}>{post.data.title}</a>
+                </div>
+              </div>
+            );
+          })
+        }
+        <div class="tl-more">
+          <a href="/blog/" class="home-posts-all">查看全部</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script is:inline src="/theme/js/home-inline.js"></script>
+</BaseLayout>

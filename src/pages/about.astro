@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="关于" pageCss={['/theme/css/pages/about.css']}>
+  <main class="about-page">
+    <h1 class="about-title"><span class="j">J</span>unyao.<br />把日子过简单一点，把喜欢的事情写下来.</h1>
+
+    <div class="about-meta">
+      <div class="about-meta-row"><b>现居</b><span>山东青岛</span></div>
+      <div class="about-meta-row"><b>职业</b><span>造价工程师</span></div>
+      <div class="about-meta-row"><b>院校</b><span>青岛理工大学</span></div>
+    </div>
+
+    <section class="about-section">
+      <div class="about-sec-head"><span class="about-sec-num">01 / LIFE</span><h2>生活上</h2></div>
+      <div class="about-prose">
+        <p>热爱极简主义，喜欢把东西收拾干净，也喜欢把复杂的事情弄明白<br />喜欢探索 公路车 长板 🗿 逛博物馆<br />正在学着怎么做一个好爸爸<br />澈澈出现以后，生活变得更吵 更满，但也更具体了</p>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <div class="about-sec-head"><span class="about-sec-num">02 / WORK</span><h2>工作上</h2></div>
+      <div class="about-prose">
+        <p>正在创业中<br />经营着工程造价工作室 &amp; 教培工作室<br />日常工作大多和数字 图纸 合同 沟通打交道<br />我希望自己做的事，最终都能落到真实的问题上：<span class="about-underline">先弄清楚问题，再把复杂的事情说明白</span></p>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <div class="about-sec-head"><span class="about-sec-num">03 / BLOG</span><h2>关于这个博客</h2></div>
+      <div class="about-prose">
+        <p>主题是我一点点改出来的<br />想写什么就写什么，尽量每周更新一次<br />如果只是想随便逛逛，从任何一个页面开始都可以</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
