@@ -1,11 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { HOME_SONGS } from '../consts';
+import { HOME_SONGS, POSTS_PER_PAGE } from '../consts';
 
 const posts = (await getCollection('posts'))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 10);
+  .slice(0, POSTS_PER_PAGE);
 
 const songsAttr = JSON.stringify(HOME_SONGS)
   .replace(/&/g, '\\u0026')

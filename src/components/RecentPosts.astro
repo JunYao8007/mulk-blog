@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import { POSTS_PER_PAGE } from '../consts';
+
+interface Props {
+  page: number;
+}
+
+const { page } = Astro.props;
+
+const posts = (await getCollection('posts'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const cnDate = (d: Date) => new Date(d.getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+const cnMD = (d: Date) => {
+  const s = cnDate(d);
+  return `${s.slice(5, 7)}/${s.slice(8, 10)}`;
+};
+
+const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
+const start = (page - 1) * POSTS_PER_PAGE;
+const pagePosts = posts.slice(start, start + POSTS_PER_PAGE);
+const hasNext = page < totalPages;
+---
+
+<div class="posts-in-category">
+  <div class="blog-sec-head">
+    <h2 class="sec-title">最近的文章</h2>
+    <span class="sec-line"></span>
+  </div>
+  <ul class="recent-posts">
+    {
+      pagePosts.map((post, i) => {
+        const globalIndex = start + i;
+        const year = cnDate(post.data.date).slice(0, 4);
+        const prev = globalIndex > 0 ? cnDate(posts[globalIndex - 1].data.date).slice(0, 4) : '';
+        return (
+          <>
+            {year !== prev && <li class="recent-year" data-year={year}>{year}</li>}
+            <li class="recent-item" itemscope itemtype="http://schema.org/BlogPosting">
+              <a class="recent-link" itemprop="url" href={`/${post.data.cid}.html`}>
+                <time class="recent-date" datetime={cnDate(post.data.date)}>{cnMD(post.data.date)}</time>
+                <span class="recent-title" itemprop="name headline">
+                  <span class="align-middle">{post.data.title}</span>
+                </span>
+              </a>
+            </li>
+          </>
+        );
+      })
+    }
+  </ul>
+</div>
+
+<nav class="pg-nav" style="display:none" data-more-source>
+  <span class="pg-btn is-disabled">上一页</span>
+  <span class="pg-info">{page} / {totalPages}</span>
+  {hasNext ? <a class="pg-btn" href={`/blog/page/${page + 1}.html`}>下一页</a> : <span class="pg-btn is-disabled">下一页</span>}
+</nav>
+{hasNext && (
+  <div class="more-wrap" data-more-wrap>
+    <button type="button" class="more-btn" data-more-btn
+            data-more-target="li.recent-year, li.recent-item"
+            data-more-from="ul.recent-posts">显示更多</button>
+  </div>
+)}
+
+<script is:inline src="/theme/js/load-more2.js"></script>
+<script is:inline>
+  (function () {
+    if (window.__recentYearDedupeBound) return;
+    window.__recentYearDedupeBound = true;
+    function dedupeYears() {
+      Array.prototype.forEach.call(document.querySelectorAll('ul.recent-posts'), function (ul) {
+        var last = '';
+        Array.prototype.forEach.call(ul.children, function (li) {
+          if (!li.classList || !li.classList.contains('recent-year')) return;
+          var y = li.getAttribute('data-year') || '';
+          if (y === last) {
+            if (li.parentNode) li.parentNode.removeChild(li);
+          } else {
+            last = y;
+          }
+        });
+      });
+    }
+    window.addEventListener('loadmore:appended', function () { setTimeout(dedupeYears, 0); });
+    window.addEventListener('pjax:complete', dedupeYears);
+    dedupeYears();
+  })();
+</script>
