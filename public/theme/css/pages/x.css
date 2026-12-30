@@ -20,9 +20,9 @@
 }
 .x-photo {
     display: block;
-    width: calc((100% - 16px) / 3);
-    aspect-ratio: 1;
-    min-height: 80px;
+    flex: none;
+    width: 116px;
+    height: 116px;
     padding: 0;
     border: 0;
     border-radius: 10px;
@@ -31,9 +31,8 @@
     cursor: zoom-in;
 }
 .x-photo:only-child {
-    width: min(260px, 100%);
-    aspect-ratio: auto;
-    min-height: 0;
+    width: 180px;
+    height: auto;
 }
 .x-photo img {
     display: block;
