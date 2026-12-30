@@ -269,7 +269,7 @@
                 margin-top:0;font-size:11px;
             }
             .rail-icp,.rail-copy{margin-top:0}
-            .back-list-btn{top:16px;right:16px}
+            body.is-article-page .back-list-btn{display:none}
         }
         @media(prefers-color-scheme: dark){
             .rail-brand,.rail-nav a:hover,.rail-nav a.active,.side-to-top:hover{color:#f4f4f5}
