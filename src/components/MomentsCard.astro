@@ -37,7 +37,15 @@ function relTime(iso: string): string {
             <div class="content">
               <div class="crosstext">
                 {item.text}
-                {item.images.length > 0 && <span> [ 图文 ]</span>}
+                {item.images.length > 0 && (
+                  <span class="cross-thumbs">
+                    {item.images.map((src) => (
+                      <button type="button" class="cross-thumb" data-lightbox-src={src}>
+                        <img src={src} alt="" loading="lazy" />
+                      </button>
+                    ))}
+                  </span>
+                )}
               </div>
             </div>
           </li>

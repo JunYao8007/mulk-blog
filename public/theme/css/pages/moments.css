@@ -68,6 +68,45 @@
     line-height: 22px;
     word-break: break-word;
 }
+.cross-thumbs {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 6px;
+    vertical-align: -5px;
+}
+.cross-thumb {
+    display: block;
+    width: 24px; height: 24px;
+    padding: 0; border: 1px solid rgba(0, 0, 0, .06); border-radius: 5px;
+    overflow: hidden; background: #f3f3f3; cursor: zoom-in;
+}
+.cross-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* 本页图片查看器：点击缩略图直接弹窗，不跳转 */
+.moments-lightbox {
+    position: fixed; inset: 0; z-index: 100000;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(38, 38, 38, .96);
+}
+.moments-lightbox.show { display: flex; }
+.moments-lightbox .ml-img {
+    max-width: calc(100vw - 96px); max-height: calc(100vh - 80px);
+    object-fit: contain; border-radius: 4px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, .35);
+}
+.ml-close, .ml-prev, .ml-next {
+    position: absolute; width: 32px; height: 32px; padding: 0;
+    border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12);
+    color: #fff; font-size: 20px; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+}
+.ml-close:hover, .ml-prev:hover, .ml-next:hover { background: rgba(255, 255, 255, .24); }
+.ml-close { top: 16px; right: 16px; }
+.ml-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.ml-next { right: 16px; top: 50%; transform: translateY(-50%); }
+.moments-lightbox:not(.has-multi) .ml-prev,
+.moments-lightbox:not(.has-multi) .ml-next { display: none; }
 
 /* 折叠态：后两张卡片 3D 堆叠露出边缘 */
 .index_cross li:nth-child(2) {

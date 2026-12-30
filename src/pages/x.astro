@@ -34,16 +34,13 @@ function relTime(iso: string): string {
             </div>
             <div class="content">
               <div>
-                <div class="crosstext">
-                  {item.text}
-                  {item.images.length > 0 && <span> [ 图文 ]</span>}
-                </div>
+                <div class="crosstext">{item.text}</div>
                 {item.images.length > 0 && (
                   <div class="x-photos">
                     {item.images.map((src) => (
-                      <a href={src} target="_blank" rel="noopener noreferrer">
+                      <button type="button" class="x-photo" data-lightbox-src={src}>
                         <img src={src} alt="" loading="lazy" />
-                      </a>
+                      </button>
                     ))}
                   </div>
                 )}

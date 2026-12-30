@@ -41,10 +41,69 @@
     if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
   }
 
+  function initLightbox() {
+    if (window.__momentsLightboxReady) return;
+    window.__momentsLightboxReady = true;
+
+    var box = document.createElement('div');
+    box.className = 'moments-lightbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.innerHTML = '<button type="button" class="ml-close" aria-label="关闭">×</button>' +
+      '<button type="button" class="ml-prev" aria-label="上一张">‹</button>' +
+      '<button type="button" class="ml-next" aria-label="下一张">›</button>' +
+      '<img class="ml-img" alt="">';
+    document.body.appendChild(box);
+
+    var img = box.querySelector('.ml-img');
+    var urls = [], index = 0;
+
+    function show() {
+      img.src = urls[index];
+      box.classList.toggle('has-multi', urls.length > 1);
+      box.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function hide() {
+      box.classList.remove('show');
+      document.body.style.overflow = '';
+      img.removeAttribute('src');
+    }
+    function step(n) {
+      index = (index + n + urls.length) % urls.length;
+      show();
+    }
+
+    box.querySelector('.ml-close').addEventListener('click', hide);
+    box.querySelector('.ml-prev').addEventListener('click', function () { step(-1); });
+    box.querySelector('.ml-next').addEventListener('click', function () { step(1); });
+    box.addEventListener('click', function (e) { if (e.target === box) hide(); });
+    document.addEventListener('keydown', function (e) {
+      if (!box.classList.contains('show')) return;
+      if (e.key === 'Escape') hide();
+      else if (urls.length > 1 && e.key === 'ArrowLeft') step(-1);
+      else if (urls.length > 1 && e.key === 'ArrowRight') step(1);
+    });
+    document.addEventListener('click', function (e) {
+      var trigger = e.target.closest && e.target.closest('[data-lightbox-src]');
+      if (!trigger) return;
+      e.preventDefault();
+      var src = trigger.getAttribute('data-lightbox-src');
+      urls = Array.prototype.map.call(
+        trigger.parentElement.querySelectorAll('[data-lightbox-src]'),
+        function (el) { return el.getAttribute('data-lightbox-src'); }
+      );
+      var found = urls.indexOf(src);
+      index = found >= 0 ? found : 0;
+      show();
+    });
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bind);
+    document.addEventListener('DOMContentLoaded', function () { bind(); initLightbox(); });
   } else {
     bind();
+    initLightbox();
   }
   window.addEventListener('pjax:complete', bind);
 })();
