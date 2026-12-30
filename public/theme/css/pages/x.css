@@ -42,4 +42,13 @@
 }
 @media (max-width: 640px) {
     .x-page { padding: 36px 16px 80px; }
+    .x-photo {
+        width: calc((100% - 16px) / 3);
+        height: auto;
+        aspect-ratio: 1;
+    }
+    .x-photo:only-child {
+        width: 180px;
+        aspect-ratio: auto;
+    }
 }
