@@ -22,7 +22,7 @@ npm run preview  # 预览构建结果
 | `/` | 首页：复古电脑介绍、文章列表 |
 | `/archive/`、`/archive.html` | 文章列表、热力图、最近文章 |
 | `/<cid>.html` | 文章详情（无评论、无点赞、无随机推荐） |
-| `/x.html` | 动态（本地 `src/data/moments.md` 驱动，聊天气泡 + 点赞 + 显示更多） |
+| `/x.html` | 动态（本地 `src/data/moments.md` 驱动，聊天气泡 + 显示更多） |
 | `/about.html` | 关于 |
 | `/friend.html` | 友链 |
 | `/map.html` | 足迹地球（仅保留功能页，导航中无入口） |
@@ -30,7 +30,7 @@ npm run preview  # 预览构建结果
 
 顶部为站点名 +「首页 / 文章 / 动态 / 关于 / 友链」横向导航，底部为备案与版权，全站内容宽度 640px。
 
-已取消并删除相关代码：评论、留言页 `/message.html`、读书页 `/read.html` 与首页书架、涂鸦页 `/graffiti.html`、物品页 `/item.html`、相册站 `photo.mulk.cn` 迁移；首页访客编号、时间线元信息、随机文章推荐、文章点赞、通知铃铛均已移除。
+已取消并删除相关代码：评论、留言页 `/message.html`、读书页 `/read.html` 与首页书架、涂鸦页 `/graffiti.html`、物品页 `/item.html`、相册站 `photo.mulk.cn` 迁移；首页访客编号、时间线元信息、随机文章推荐、文章与动态点赞、通知铃铛均已移除。
 
 ## 内容更新
 
@@ -42,7 +42,7 @@ npm run preview  # 预览构建结果
   ![](/images/xxx.jpg)
   ```
   日期用北京时间（`YYYY-MM-DD` 或 `YYYY-MM-DD HH:mm`），正文可多行，图片单独一行写 `![](地址)` 或图片网址；`#`、`>` 开头的行是说明，不会显示。越新的放越上面，页面首屏显示 10 条，点「显示更多」再出 10 条。
-  解析在 `src/data/moments.ts`（构建时读文件），`src/data/like-counts.json` 是各条动态的初始点赞数快照，按日期生成的 ID（如 `m202612302140`）对应；新动态不写也有默认值 0，点赞状态存在访客浏览器本地。
+  解析在 `src/data/moments.ts`（构建时读文件）。
 - **从 Typecho 备份重新导出**：
   ```bash
   python3 scripts/export-typecho.py /path/to/backup.sql

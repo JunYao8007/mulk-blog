@@ -158,9 +158,9 @@
   @media(max-width:600px){
     .site-header{padding-top:20px}
     .site-header-inner{gap:12px}
-    .site-nav{gap:18px}
+    .site-nav{gap:16px}
+    .site-nav a{font-size:13px}
     .site-footer{padding-bottom:64px}
-    .site-footer-inner{padding-right:0}
     .mail-wrap{display:none}
     .side-to-top{display:none}
   }

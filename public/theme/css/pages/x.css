@@ -108,6 +108,10 @@
   line-height: 1.4;
   color: #9ca3af;
 }
+@media (hover: hover) {
+  #comments .c-time { opacity: 0; transition: opacity .2s ease; }
+  #comments .c-item:hover .c-time { opacity: 1; }
+}
 
 /* 图片网格与灯箱 */
 .notes-wrap #comments .c-content img { max-width: 160px; max-height: 160px; width: auto; height: auto; border-radius: 8px; }
@@ -140,21 +144,6 @@
   box-shadow: 0 10px 40px rgba(0, 0, 0, .4);
 }
 
-/* 点赞按钮 */
-#comments .c-upvote {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 0; border: 0; background: transparent; color: #9ca3af;
-  font-size: 12px; line-height: 1.4; cursor: pointer;
-  transition: color .2s ease, transform .2s ease;
-}
-#comments .c-upvote:hover:not(:disabled) { color: #e11d48; transform: translateY(-1px); }
-#comments .c-upvote.voted { color: #e11d48; cursor: default; }
-#comments .c-upvote .upvote-ico { display: inline-flex; width: 12px; height: 12px; }
-#comments .c-upvote .upvote-ico svg { display: block; width: 12px; height: 12px; }
-#comments .c-upvote .upvote-sep { display: none; }
-#comments .c-upvote .upvote-count {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
-}
 
 @media (max-width: 640px) {
   .notes-wrap { padding: 28px 16px 60px; }
@@ -168,5 +157,4 @@
   #comments .c-content { background: #27272a; border-color: #3f3f46; }
   #comments .c-content::before, #comments .c-content::after { background: #27272a; border-color: #3f3f46; }
   #comments .c-time { color: #71717a; }
-  #comments .c-upvote.voted { color: #fda4af; }
 }

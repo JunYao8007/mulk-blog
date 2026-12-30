@@ -1,13 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import likeCounts from './like-counts.json';
 
 export interface Moment {
-  id: string;      // 由日期生成，点赞状态据此保存在浏览器本地
+  id: string;      // 由日期生成
   date: string;    // ISO（北京时间 +08:00）
   text: string;
   images: string[];
-  likes: number;
 }
 
 const FILE = resolve(process.cwd(), 'src/data/moments.md');
@@ -51,7 +49,6 @@ export function loadMoments(): Moment[] {
       date: iso,
       text: body,
       images,
-      likes: (likeCounts as Record<string, number>)[id] ?? 0,
     });
   };
 
