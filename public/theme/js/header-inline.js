@@ -11,17 +11,25 @@
   });
 })();
 
-/* 返回顶部 */
+/* 返回顶部：滚动超过一段距离后淡入显示 */
 (function () {
   var rail = document.querySelector('.side-rail');
   if (!rail) return;
   var toTop = rail.querySelector('.side-to-top');
-  if (toTop) {
-    toTop.addEventListener('click', function () {
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-    });
+  if (!toTop) return;
+
+  function sync() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    toTop.classList.toggle('show', y > 120);
   }
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('load', sync);
+  sync();
+
+  toTop.addEventListener('click', function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
 })();
 
 /* 文章页返回上一页 */

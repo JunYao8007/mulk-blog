@@ -52,10 +52,13 @@
             display:flex;align-items:center;justify-content:center;gap:5px;
             margin:0;padding:0;border:0;background:transparent;
             color:var(--m-muted);font-family:inherit;font-size:12px;line-height:1.4;
-            cursor:pointer;transition:color .2s ease;
+            cursor:pointer;opacity:0;pointer-events:none;transform:translateY(6px);
+            transition:opacity .25s ease,transform .25s ease,color .2s ease;
         }
+        .side-to-top.show{opacity:1;pointer-events:auto;transform:none}
         .side-to-top svg{width:18px;height:18px;flex:none}
         .side-to-top:hover{color:var(--m-ink)}
+        @media(prefers-reduced-motion:reduce){.side-to-top{transform:none}}
         /* 侧栏页脚：备案号在上、版权在下 */
         .rail-foot{
             margin-top:20px;font-size:12px;line-height:1.7;color:var(--m-muted);
