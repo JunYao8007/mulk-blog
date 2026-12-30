@@ -17,7 +17,7 @@ function relTime(iso: string): string {
 }
 ---
 
-<BaseLayout title="动态" pageCss={['/theme/css/pages/moments.css', '/theme/css/pages/x.css']}>
+<BaseLayout title="动态" pageCss={['/theme/css/pages/moments.css?v=20261230b', '/theme/css/pages/x.css?v=20261230b']}>
   <main class="x-page">
     <ul class="x-list">
       {
@@ -39,7 +39,7 @@ function relTime(iso: string): string {
                   <div class="x-photos">
                     {item.images.map((src) => (
                       <button type="button" class="x-photo" data-lightbox-src={src}>
-                        <img src={src} alt="" loading="lazy" />
+                        <img src={src} alt="" />
                       </button>
                     ))}
                   </div>
@@ -51,5 +51,5 @@ function relTime(iso: string): string {
       }
     </ul>
   </main>
-  <script is:inline src="/theme/js/moments.js"></script>
+  <script is:inline src="/theme/js/moments.js?v=20261230b"></script>
 </BaseLayout>

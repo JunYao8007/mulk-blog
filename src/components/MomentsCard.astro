@@ -41,7 +41,7 @@ function relTime(iso: string): string {
                   <span class="cross-thumbs">
                     {item.images.map((src) => (
                       <button type="button" class="cross-thumb" data-lightbox-src={src}>
-                        <img src={src} alt="" loading="lazy" />
+                        <img src={src} alt="" />
                       </button>
                     ))}
                   </span>
@@ -59,4 +59,4 @@ function relTime(iso: string): string {
   )
 }
 
-<script is:inline src="/theme/js/moments.js"></script>
+<script is:inline src="/theme/js/moments.js?v=20261230b"></script>

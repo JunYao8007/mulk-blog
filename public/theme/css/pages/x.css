@@ -22,6 +22,7 @@
     display: block;
     width: calc((100% - 16px) / 3);
     aspect-ratio: 1;
+    min-height: 80px;
     padding: 0;
     border: 0;
     border-radius: 10px;
@@ -32,6 +33,7 @@
 .x-photo:only-child {
     width: min(260px, 100%);
     aspect-ratio: auto;
+    min-height: 0;
 }
 .x-photo img {
     display: block;
