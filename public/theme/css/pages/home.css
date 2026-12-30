@@ -89,7 +89,7 @@
             font-family:system-ui,-apple-system,"PingFang SC",sans-serif;
         }
         .home-hero{
-            text-align:center;padding:0 0 30px;margin-top:-136px;
+            text-align:center;padding:0 0 30px;margin-top:0;
         }
         .home-hero-title{
             margin:0;font-size:clamp(38px,7vw,58px);font-weight:700;
@@ -97,7 +97,7 @@
         }
         .home-hero-title span{font-weight:400;font-style:italic;color:var(--m-ink-2)}
         .home-hero-title .hero-j{font-weight:700;font-style:normal;color:#fe6901}
-        .home-hero .home-hero-title{margin-bottom:0}
+        .home-hero .home-hero-title{margin:28px 0 0}
         .home-hero .home-hero-desc{
             max-width:640px;margin:26px auto 0;
             font-size:14px;line-height:1.9;color:var(--m-ink-2);
