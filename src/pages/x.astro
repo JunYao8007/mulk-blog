@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import moments from '../data/moments.json';
+
+function relTime(iso: string): string {
+  const diff = Date.now() - new Date(iso).getTime();
+  const min = Math.floor(diff / 60000);
+  if (min < 1) return '刚刚';
+  if (min < 60) return `${min}分钟前`;
+  const h = Math.floor(min / 60);
+  if (h < 24) return `${h}小时前`;
+  const d = Math.floor(h / 24);
+  if (d < 30) return `${d}天前`;
+  const mo = Math.floor(d / 30);
+  if (mo < 12) return `${mo}个月前`;
+  return `${Math.floor(mo / 12)}年前`;
+}
+---
+
+<BaseLayout title="动态" pageCss={['/theme/css/pages/moments.css', '/theme/css/pages/x.css']}>
+  <main class="x-page">
+    <ul class="x-list">
+      {
+        moments.items.map((item) => (
+          <li class="x-item">
+            <div class="title">
+              <div>
+                <svg class="cross-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 2 5 13h6l-1 9 9-12h-6z" />
+                </svg>
+                动态
+              </div>
+              <div class="cross-time" data-date={item.date}>{relTime(item.date)}</div>
+            </div>
+            <div class="content">
+              <div>
+                <div class="crosstext">
+                  {item.text}
+                  {item.images.length > 0 && <span> [ 图文 ]</span>}
+                </div>
+                {item.images.length > 0 && (
+                  <div class="x-photos">
+                    {item.images.map((src) => (
+                      <a href={src} target="_blank" rel="noopener noreferrer">
+                        <img src={src} alt="" loading="lazy" />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+  <script is:inline src="/theme/js/moments.js"></script>
+</BaseLayout>

@@ -1,8 +1,8 @@
 /**
- * 从原站动态的 RSS 同步最新动态到 src/data/moments.json
- * 数据源：https://mulk.cn/feed/x.html（原站 https://mulk.cn/x.html 的 RSS）
+ * 从原站动态页同步全部动态到 src/data/moments.json
+ * 数据源：https://mulk.cn/x.html（按分页链接逐页抓取）
  * 用法：node scripts/sync-moments.mjs
- * 网络失败时保留已有数据，不中断构建。
+ * 网络失败时保留已有数据，不中断构建；内容无变化时不改写文件。
  */
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -10,13 +10,14 @@ import { dirname, resolve } from 'node:path';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(ROOT, 'src/data/moments.json');
-const FEED_URL = 'https://mulk.cn/feed/x.html';
 const SOURCE_URL = 'https://mulk.cn/x.html';
-const LIMIT = 10;
+const MAX_PAGES = 30;
 
 function decodeEntities(s) {
   return s
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
@@ -29,43 +30,60 @@ function stripTags(s) {
   return s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-function parseFeed(xml) {
-  const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
-  const out = [];
-  for (const raw of items.slice(0, LIMIT)) {
-    const descRaw = raw.match(/<description>([\s\S]*?)<\/description>/)?.[1] ?? '';
-    const desc = decodeEntities(descRaw);
-    const pubDate = decodeEntities(raw.match(/<pubDate>([\s\S]*?)<\/pubDate>/)?.[1] ?? '');
-    const link = decodeEntities(raw.match(/<link>([\s\S]*?)<\/link>/)?.[1] ?? '');
-    const ts = Date.parse(pubDate);
+function parsePage(html) {
+  const items = [];
+  const re = /<li id="comment-(\d+)"[^>]*>([\s\S]*?)<\/li>/g;
+  for (const m of html.matchAll(re)) {
+    const id = m[1];
+    const raw = m[2];
+    const datetime = decodeEntities(raw.match(/<time class="c-time" datetime="([^"]+)"/)?.[1] ?? '');
+    const ts = Date.parse(datetime);
     if (!Number.isFinite(ts)) continue;
 
-    // 提取 markdown 图片，并把正文中的图片标记去掉
-    const images = [...desc.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)]
-      .map((m) => m[1].trim())
+    const content = raw.match(/<div class="c-content">([\s\S]*?)<\/div>/)?.[1] ?? '';
+    const images = [...content.matchAll(/<img[^>]+src="([^"]+)"/g)]
+      .map((x) => decodeEntities(x[1]).trim())
       .filter(Boolean);
-    const text = stripTags(desc.replace(/!\[[^\]]*\]\([^)]+\)/g, ' '));
+    const text = stripTags(decodeEntities(content.replace(/<img[^>]*>/g, ' ')));
     if (!text && images.length === 0) continue;
 
-    out.push({
+    items.push({
       text,
       images,
       date: new Date(ts).toISOString(),
-      url: link || SOURCE_URL,
+      url: `${SOURCE_URL}#comment-${id}`,
     });
   }
-  return out;
+
+  const next = html.match(/<a class="pg-btn" href="([^"]*comment-page-\d+[^"]*)"[^>]*>下一页<\/a>/)?.[1] ?? '';
+  return { items, next: next ? decodeEntities(next) : '' };
+}
+
+async function fetchAll() {
+  const items = [];
+  const seen = new Set();
+  let url = SOURCE_URL;
+
+  for (let page = 0; page < MAX_PAGES && url && !seen.has(url); page++) {
+    seen.add(url);
+    const res = await fetch(url, {
+      headers: { 'user-agent': 'Mozilla/5.0 (compatible; mulk-blog-sync/1.0)' },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status} @ ${url}`);
+    const parsed = parsePage(await res.text());
+    items.push(...parsed.items);
+    url = parsed.next;
+  }
+  items.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  return items;
 }
 
 async function main() {
   let items = [];
   try {
-    const res = await fetch(FEED_URL, {
-      headers: { 'user-agent': 'Mozilla/5.0 (compatible; mulk-blog-sync/1.0)' },
-      signal: AbortSignal.timeout(15000),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    items = parseFeed(decodeEntities(await res.text()));
+    items = await fetchAll();
+    if (items.length === 0) throw new Error('未解析到动态');
   } catch (err) {
     console.warn(`[sync-moments] 拉取失败，保留现有数据: ${err.message}`);
     try {

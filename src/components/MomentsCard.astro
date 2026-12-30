@@ -2,7 +2,6 @@
 import moments from '../data/moments.json';
 
 const items = moments.items.slice(0, 3);
-const source = moments.source || 'https://mulk.cn/x.html';
 
 function relTime(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime();
@@ -45,7 +44,7 @@ function relTime(iso: string): string {
         ))}
         <li class="more_cross">
           <button type="button" class="close_btn" data-moments-close>折叠动态</button>
-          <a class="more_btn" href={source} target="_blank" rel="noopener noreferrer">查看更多</a>
+          <a class="more_btn" href="/x.html">查看更多</a>
         </li>
       </ul>
     </div>

@@ -25,11 +25,11 @@
   }
 
   function bind() {
+    refreshTimes(document);
+
     var box = document.querySelector('[data-moments]');
     if (!box || box.__momentsBound) return;
     box.__momentsBound = true;
-
-    refreshTimes(box);
 
     var openBtn = box.querySelector('[data-moments-open]');
     var closeBtn = box.querySelector('[data-moments-close]');

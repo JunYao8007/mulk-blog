@@ -16,6 +16,7 @@ export const POSTS_PER_PAGE = 10;
 // 顶部与侧边导航保持一致：只保留文章、关于
 export const NAV = [
   { href: '/blog/', label: '文 章', short: '文章', icon: 'post' },
+  { href: '/x.html', label: '动 态', short: '动态', icon: 'moments' },
   { href: '/about.html', label: '关 于', short: '关于', icon: 'about' },
 ] as const;
 
