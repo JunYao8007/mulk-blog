@@ -1,23 +1,23 @@
 /* 首页动态卡片：仿 jdeal.cn 的 3D 堆叠可折叠卡片 */
 .home-moments {
     max-width: 640px;
-    margin: 0 auto 28px;
+    margin: 0 auto;
     padding: 0 16px;
 }
 
 .cross_container {
     position: relative;
-    height: 122px;
+    height: 104px;
     perspective: 888px;
     z-index: 1;
     transition: height .6s cubic-bezier(.22, 1, .36, 1);
 }
-.cross_container.active { height: 410px; }
+.cross_container.active { height: 330px; }
 
 .cross_container .toggle_btn {
     position: absolute;
     left: 0; top: 0; z-index: 1;
-    width: 100%; height: 111px;
+    width: 100%; height: 94px;
     padding: 0; border: 0; background: transparent;
     cursor: pointer;
 }
@@ -32,8 +32,8 @@
     box-sizing: border-box;
     position: absolute;
     left: 0; top: 0;
-    width: 100%; height: 100px;
-    padding: 12px 14px;
+    width: 100%; height: 82px;
+    padding: 11px 14px;
     background: #fbfbfb;
     border-radius: 15px;
     box-shadow: 0 1px 3px 0 rgba(0, 0, 0, .1), 0 1px 2px 0 rgba(0, 0, 0, .05);
@@ -41,7 +41,7 @@
 }
 .index_cross li .title {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    margin-bottom: 5px; font-size: 13px; color: #a1a1a1;
+    margin-bottom: 4px; font-size: 13px; color: #a1a1a1;
 }
 .index_cross li .title > div:first-child {
     display: inline-flex; align-items: center; gap: 5px;
@@ -49,7 +49,7 @@
 .cross-icon { width: 14px; height: 14px; flex: none; }
 .cross-time { white-space: nowrap; }
 .index_cross li .content {
-    font-size: 14px; min-height: 42px;
+    font-size: 14px; min-height: 34px;
     display: flex; align-items: center; position: relative;
     color: #636363;
 }
@@ -81,27 +81,30 @@
 /* 展开态：卡片依次下移，露出全部内容 */
 .cross_container.active .index_cross li:nth-child(2) {
     color: inherit;
-    transform: translateY(calc(100% + 15px)) translateZ(0);
+    transform: translateY(calc(100% + 13px)) translateZ(0);
 }
 .cross_container.active .index_cross li:nth-child(3) {
     color: inherit;
-    transform: translateY(calc(200% + 30px)) translateZ(0);
+    transform: translateY(calc(200% + 26px)) translateZ(0);
 }
 .cross_container.active .index_cross li:nth-child(4) {
     opacity: 1; pointer-events: auto;
-    transform: translateY(345px) translateZ(0);
+    transform: translateY(288px) translateZ(0);
 }
 
 .index_cross .more_cross {
-    display: flex; align-items: center; justify-content: center; gap: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
 }
-.close_btn, .more_btn {
+.close_btn, .content-wrap .more_btn, .more_btn {
     background: #fbfbfb;
-    font-size: 13px;
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: 400;
     border: 0;
-    border-radius: 30px;
+    border-radius: 8px;
     color: #a1a1a1;
-    padding: 8px 20px;
+    padding: 5px 12px;
+    line-height: 1.6;
     text-decoration: none;
     cursor: pointer;
     user-select: none;
