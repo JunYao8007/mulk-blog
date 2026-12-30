@@ -1,5 +1,5 @@
 /**
- * 页面切换音效：使用 Cuelume 的 select 音效（Web Audio 实时合成，无音频文件）。
+ * 页面切换音效：Web Audio 实时合成，无音频文件。
  * 覆盖 Pjax 无刷新切换、站内整页跳转，以及浏览器前进/后退。
  */
 import { t as play } from './cuelume-engine.js';

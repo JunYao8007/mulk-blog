@@ -1,26 +1,3 @@
-/* ===== 我的一句话（尺寸与首页随手记板块一致） ===== */
-      .my-quote { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 1.75rem; }
-      .my-quote-avatar { position: relative; flex: none; margin-top: 2px; }
-      .my-quote-avatar img {
-          width: 32px; height: 32px; border-radius: 6px;
-          object-fit: cover; display: block; border: 1px solid #eee;
-      }
-      .my-quote-badge {
-          position: absolute; right: -4px; bottom: -4px;
-          width: 14px; height: 14px;
-          display: flex; align-items: center; justify-content: center;
-      }
-      .my-quote-body { flex: 1; min-width: 0; }
-      .my-quote-meta { display: flex; align-items: baseline; gap: 8px; }
-      .my-quote-name { font-size: 14px; font-weight: 600; color: #111; }
-      .my-quote-date { font-size: 11px; color: #aaa; }
-      .my-quote-text {
-          margin-top: 3px;
-          font-size: 14px; color: #444; line-height: 1.9;
-          display: -webkit-box; -webkit-box-orient: vertical;
-          -webkit-line-clamp: 3; line-clamp: 3;
-          overflow: hidden; word-break: break-word;
-      }
 /* ===== 文章页区块标题：小号字距标签 + 细线，两处共用 ===== */
       .blog-sec-head { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
       .blog-sec-head .sec-title { flex: none; margin: 0; font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: .14em; color: #6b7280; }

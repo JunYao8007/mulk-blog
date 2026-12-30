@@ -1,11 +1,10 @@
-/* Fabric Kit Globe engine + world data (https://fabrickit.org/docs/globe), bundled for the Typecho theme. */
+/* 足迹地球引擎与世界数据 */
 (function () {
 'use strict';
 /*
  * globe-countries.js — the world, for the Globe (globe-engine.js).
  *
- * Made from Natural Earth's 1:50m countries (public domain, naturalearthdata.com), with Crimea
- * drawn as part of Ukraine (Natural Earth's default shows it as Russia's).
+ * 世界边界数据（public domain）
  *
  *   COUNTRIES  every country, A to Z: [ISO 3166 code, name, latitude, longitude of where its label sits]
  *   WORLD      the land on a ½° grid (720 × 360, from 90°N and 180°W, row by row): each cell is 0 for sea,

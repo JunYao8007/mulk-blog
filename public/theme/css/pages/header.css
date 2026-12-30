@@ -1,4 +1,3 @@
-
   :root{
     --m-paper:#ffffff;
     --m-card:#f7f7f7;
@@ -19,182 +18,6 @@
   #pjax-main{transition:opacity .16s ease,transform .16s ease}
   #pjax-main.pjax-leaving,#pjax-main.pjax-entering{opacity:0;transform:translateY(4px);pointer-events:none}
   @media(prefers-reduced-motion:reduce){#pjax-main{transition:none}}
-  /* 文章列表标题右侧回跳按钮（archive / 首页最近文章通用） */
-  .last-read-row{display:flex;align-items:center;gap:6px}
-  .last-read-row .last-read-link{flex:0 1 auto;min-width:0}
-  .last-read-row h2,.last-read-row .recent-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .last-read-btn,.last-read-done{
-    flex:none;display:inline-flex;align-items:center;justify-content:center;
-    height:20px;padding:0 8px;border-radius:6px;
-    font-size:11px;line-height:1;white-space:nowrap;font-family:inherit;
-  }
-  .last-read-btn{
-    gap:4px;border:1px solid #e5e7eb;background:#f4f4f5;color:#71717a;
-    cursor:pointer;transition:background .2s ease,color .2s ease;
-  }
-  .last-read-btn:hover{background:#e4e4e7;color:#27272a}
-  .last-read-arrow{
-    display:inline-flex;align-items:center;justify-content:center;
-    width:12px;height:12px;flex:none;
-  }
-  .last-read-arrow svg{display:block;width:12px;height:12px}
-  .dark .last-read-btn{background:#27272a;border-color:#3f3f46;color:#a1a1aa}
-  .dark .last-read-btn:hover{background:#3f3f46;color:#e4e4e7}
-  .last-read-done{
-    border:1px solid #bbf7d0;background:#dcfce7;color:#16a34a;font-weight:500;
-  }
-  .dark .last-read-done{background:#052e26;border-color:#065f46;color:#4ade80}
-  
-
-        /* 平铺导航：头像 + 站点名 + 页面文字一直展开 */
-        .nav-wrap{
-            position: relative;
-            height: 64px;
-            display: flex;
-            align-items: center;
-            padding: 0 max(16px,calc((100% - 640px) / 2 + 16px));
-            background: #fff;
-            z-index: 10;
-        }
-        .nav-pill{
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            width: 100%;
-            max-width: none;
-            margin: 0;
-            padding: 0;
-            background: transparent;
-            border-radius: 0;
-            box-shadow: none;
-        }
-        .nav-brand{
-            flex: none;
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            padding: 0;
-            border-radius: 0;
-            color: var(--m-ink);
-            text-decoration: none;
-            cursor: pointer;
-        }
-        .nav-avatar-img{
-            display: none;
-            flex: none;
-            width: 25px;
-            height: 25px;
-            border-radius: 6px;
-            object-fit: cover;
-        }
-        .nav-brand-name{
-            font-size: 17.5px;
-            font-weight: 600;
-            letter-spacing: .02em;
-            white-space: nowrap;
-        }
-        /* 站点名首字母：默认黑色，仅在悬停或按下时变橙（与大字 J 同色） */
-        .nav-brand-j{
-            transition: color .2s ease;
-        }
-        .nav-brand:hover .nav-brand-j,
-        .nav-brand:active .nav-brand-j{
-            color: #fe6901;
-        }
-        /* 站点名后的句点：与大字 Junyao. 的点同样紧贴，橙色 */
-        .nav-brand-dot{
-            color: #fe6901;
-        }
-        .nav-pill.is-active .nav-brand-dot{color: #fe6901;}
-        /* 品牌名后的笑脸：点击/悬停触发摇头眨眼特效 */
-        .nav-smiley{
-            display: inline-block;
-            margin-left: 6px;
-            vertical-align: -3px;
-            overflow: visible;
-            color: #fe6901;
-            cursor: pointer;
-        }
-        /* 页面文字：默认一直展开，无悬停伸缩动画 */
-        .nav-links{
-            margin: 0 auto;
-            opacity: 1;
-            overflow: hidden;
-        }
-        .nav-links-in{
-            min-width: 0;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            white-space: nowrap;
-        }
-        .nav-links a{
-            position: relative;
-            flex: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 64px;
-            padding: 0 14px;
-            border-radius: 0;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--m-ink-2);
-            text-decoration: none;
-            white-space: nowrap;
-            transition: color .2s ease, background .2s ease;
-        }
-        .nav-links a:hover{
-            color: var(--m-ink);
-            background: transparent;
-        }
-        .nav-links a.active{
-            color: var(--m-ink);
-        }
-        /* 选中项下方的小圆点 */
-        .nav-links .dot{display:none}
-
-        /* 首页通知铃铛：放在胶囊导航外面，贴 640px 内容区右侧 */
-        .notice-btn{
-            position:absolute;top:18px;right:max(16px,calc((100vw - 640px) / 2 + 16px));z-index:10000;
-            display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;
-            color:#6b7280;background:transparent;border:0;cursor:pointer;
-        }
-        .notice-btn svg{ width:17px;height:17px; }
-        .notice-btn:hover{ color:#111; }
-        /* 铃铛保持静态，移除所有摆动动画，避免切页时闪动 */
-        /* 通知红点：只在第一次进站显示 */
-        .notice-dot{
-            position:absolute;top:1px;right:0;width:5px;height:5px;border-radius:50%;
-            background:#ef4444;display:none;pointer-events:none;
-        }
-        .notice-dot.show{ display:block; }
-        .notice-panel{
-            position:absolute;top:66px;right:120px;z-index:10001;
-            width:min(280px,calc(100vw - 24px));padding:0;
-            background:transparent;border:0;border-radius:0;
-            box-shadow:none;display:none;font-family:inherit;
-            flex-direction:column;gap:10px;
-        }
-        .notice-panel.show{ display:flex; }
-        .notice-btn.notice-hidden,.notice-panel.notice-hidden{ display:none!important; }
-        .notice-card{
-            display:flex;align-items:center;gap:12px;padding:12px 14px;
-            background:#ffffff;border:1px solid rgba(0,0,0,.06);border-radius:14px;
-            box-shadow:0 10px 30px rgba(0,0,0,.12);backdrop-filter:blur(14px);
-            -webkit-backdrop-filter:blur(14px);
-        }
-        .notice-icon{
-            flex:none;width:34px;height:34px;border-radius:10px;background:#111;
-            display:flex;align-items:center;justify-content:center;
-        }
-        .notice-icon svg{ width:18px;height:18px;stroke:#fff;stroke-width:2; }
-        .notice-body{ min-width:0;flex:1; }
-        .notice-name{ font-size:12px;font-weight:700;color:#111;line-height:1.3; }
-        .notice-text{ margin-top:3px;font-size:12px;color:#666;line-height:1.45; }
-        .notice-link{ color:#111; text-decoration:underline; text-underline-offset:2px; }
-        .notice-link:hover{ color:#000; }
-
 
         /* 左侧固定文字侧栏：站点名 + 导航 + 页脚，靠顶部对齐 */
         .side-rail{
@@ -284,76 +107,17 @@
             .rail-brand-dot{color:#f4f4f5}
         }
 
-        /* 普通导航：随页面滚动，无需为固定导航留白 */
         body{
             padding-top: 0;
             padding-bottom: 24px;
         }
-        /* 移动端：压缩平铺导航 */
         @media(max-width:600px){
-            .notice-btn,.notice-panel{ display:none!important; }
-            .nav-wrap{
-                height:56px;
-                padding:0 16px;
-            }
-            .nav-pill{
-                gap:8px;
-            }
-            .nav-avatar-img{
-                display: none;
-            }
-            .nav-brand{
-                gap:0;
-            }
-            .nav-brand-name{
-                display: block;
-                font-size:18px;
-            }
-            .nav-brand-rest{
-                display: none;
-            }
-            .nav-smiley{
-                display: none;
-            }
-            .nav-links-in{
-                gap:2px;
-            }
-            .nav-links a{
-                height:56px;
-                padding:0 7px;
-                font-size:14px;
-            }
             body{
                 padding-top: 0;
                 padding-bottom: 16px;
             }
         }
-        @media(max-width:340px){
-            .nav-links-in{ gap:0; }
-            .nav-links a{
-                padding: 0 5px;
-                font-size: 13px;
-            }
-        }
-        /* 暗色模式：平铺导航 */
-        @media (prefers-color-scheme: dark){
-            .nav-wrap{
-                background:rgba(24,24,27,.96);
-            }
-            .nav-brand{ color:#f4f4f5; }
-            .nav-brand-dot{ color:#fe6901; }
-            .nav-links a{ color:#a1a1aa; }
-            .nav-links a:hover{ color:#f4f4f5; }
-            .nav-links a.active{ color:#f4f4f5; }
-        }
-        
-
-/* 与原 Typecho 主题保持一致的基础字号 */
-body{font-size:14px}
-
-/* 导航靠右，紧挨返回按钮 / 铃铛左侧 */
-.nav-links{ margin-left:auto; margin-right:40px; }
-@media(max-width:600px){ .nav-links{ margin-right:36px; } }
+        body{font-size:14px}
 
 /* 移动端：为页面底部的备案与版权留出空间 */
 @media(max-width:860px){ body{ padding-bottom:72px; } }

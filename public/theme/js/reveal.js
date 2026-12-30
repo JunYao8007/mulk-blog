@@ -2,37 +2,13 @@
   'use strict';
 
   var SELECTOR = [
-    '.my-quote',
-    '.home-section-title',
     '.recent-year',
     'li.recent-item',
-    '.heat-head',
     '.heat-map',
-    '.about2-head',
-    '.about2-item',
-    '.about2-block',
-    '.home-posts-label',
-    '.yui-card',
-    '.life-hero',
-    '.life-legend > span',
-    '.life-grid',
-    '.life-foot',
-    '.about-hero',
-    '.about-text',
-    '.notes-content',
-    '.notes-wrap #comments > ol > li.c-item',
     '#markdown-content',
-    '.od-head',
-    '.od-cat',
-    '.od-item',
-    'article.posts-in-category',
-    /* 首页改版后的结构 */
     '.home-hero',
     '.tl-head',
-    '.tl-month',
     '.tl-item',
-    '.home-posts-label',
-    /* 关于页结构 */
     '.about-title',
     '.about-meta-row',
     '.about-section'
