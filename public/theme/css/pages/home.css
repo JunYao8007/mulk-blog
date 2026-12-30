@@ -58,12 +58,12 @@
             font-family:system-ui,-apple-system,"PingFang SC",sans-serif;
         }
         .home-hero{
-            text-align:center;padding:0 0 30px;margin-top:0;
+            text-align:left;padding:0 0 30px;margin-top:0;
         }
         .home-hero .home-hero-desc{
             max-width:640px;margin:0 auto;
             font-size:14px;line-height:1.9;color:var(--m-ink-2);
-            text-align:center;
+            text-align:left;
         }
         .home-hero .home-hero-desc a{
             color:var(--m-ink);text-decoration:underline;
@@ -72,7 +72,7 @@
         .home-hero .home-hero-desc a:hover{color:#fe6901;text-decoration-color:#fe6901}
         .home-listening{
             display:inline-flex;align-items:center;justify-content:center;gap:8px;
-            margin:14px auto 0;font-size:13px;line-height:1.4;
+            margin:14px 0 0;font-size:13px;line-height:1.4;
             color:var(--m-muted);text-decoration:none;
         }
         .home-listening-lead{white-space:nowrap}
@@ -99,13 +99,14 @@
             .home-listening-song.enter,.home-listening-song.leave{filter:none;transform:none}
         }
         .home-hero .home-moments{margin-top:28px}
-        /* 电脑端：简介靠左，歌曲接在「逛博物馆」后方同一行 */
+        /* 电脑端：简介靠左，歌曲接在「逛博物馆」后方同一行，卡片与正文左边缘对齐 */
         @media(min-width:861px){
             .home-hero{text-align:left}
             .home-hero .home-hero-desc{
                 display:inline;max-width:none;margin:0;text-align:left;
             }
             .home-listening{margin:0 0 0 12px;vertical-align:baseline}
+            .home-hero .home-moments{padding:0}
         }
         .about2-right{ min-width:0; margin-top:28px; padding-top:0; border-top:0; }
 
