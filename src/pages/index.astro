@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import MomentsCard from '../components/MomentsCard.astro';
 import { HOME_POSTS, HOME_SONGS } from '../consts';
 
 const posts = (await getCollection('posts'))
@@ -14,7 +15,7 @@ const songsAttr = JSON.stringify(HOME_SONGS)
   .replace(/'/g, '\\u0027');
 ---
 
-<BaseLayout pageCss={['/theme/css/pages/home.css']}>
+<BaseLayout pageCss={['/theme/css/pages/home.css', '/theme/css/pages/moments.css']}>
   <main id="pjax-main" class="content-wrap">
     <section class="about2">
       <div class="home-hero">
@@ -36,6 +37,10 @@ const songsAttr = JSON.stringify(HOME_SONGS)
           </span>
         </a>
         <p class="home-hero-desc">造价工程师 <br />热爱极简主义 探索 公路车 长板 🗿<a href="/map.html">逛博物馆</a></p>
+      </div>
+
+      <div class="home-moments">
+        <MomentsCard />
       </div>
 
       <div class="about2-right home-timeline">
