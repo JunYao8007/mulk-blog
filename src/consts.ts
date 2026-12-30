@@ -7,8 +7,11 @@ export const SITE = {
   icpUrl: 'https://beian.miit.gov.cn',
 };
 
-// 首页展示篇数，同时作为文章列表页「显示更多」的每页条数
-export const POSTS_PER_PAGE = 5;
+// 首页展示篇数
+export const HOME_POSTS = 5;
+
+// 文章列表页「显示更多」的每页条数
+export const POSTS_PER_PAGE = 10;
 
 // 顶部与侧边导航保持一致：只保留文章、关于
 export const NAV = [
