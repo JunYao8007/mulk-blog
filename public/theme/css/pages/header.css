@@ -219,7 +219,7 @@
             display:flex;flex-direction:column;align-items:flex-start;gap:16px;
         }
         .rail-nav a{
-            font-size:16px;line-height:1.4;color:var(--m-muted);text-decoration:none;
+            font-size:15px;line-height:1.4;color:var(--m-muted);text-decoration:none;
             white-space:nowrap;transition:color .2s ease;
         }
         .rail-nav a:hover,.rail-nav a.active{color:var(--m-ink);font-weight:600}
@@ -231,16 +231,14 @@
         }
         .side-to-top svg{width:18px;height:18px;flex:none}
         .side-to-top:hover{color:var(--m-ink)}
-        /* 侧栏页脚：版权、邮箱、备案 */
+        /* 侧栏页脚：备案号在上、版权在下 */
         .rail-foot{
             margin-top:20px;font-size:12px;line-height:1.7;color:var(--m-muted);
         }
         .rail-foot a{color:var(--m-muted);text-decoration:none;transition:color .2s ease}
         .rail-foot a:hover{color:var(--m-ink)}
-        .rail-mail-wrap{display:inline-flex;margin-top:4px}
-        .rail-mail{display:inline-flex;align-items:center;justify-content:center}
-        .rail-mail svg{width:15px;height:15px;display:block}
-        .rail-icp{display:block;margin-top:4px;font-size:11px;line-height:1.5;white-space:normal;word-break:break-all}
+        .rail-icp{display:block;font-size:11px;line-height:1.5;white-space:normal;word-break:break-all}
+        .rail-copy{margin-top:4px;font-size:12px}
         /* 文章页右上角返回上一页按钮 */
         .back-list-btn{
             position:fixed;top:56px;right:max(24px,calc((100vw - 640px) / 2 + 16px));z-index:9999;
@@ -263,8 +261,8 @@
             .rail-count{margin-top:0}
             .rail-line,.side-to-top{display:none}
             .rail-nav{flex-direction:row;align-items:center;gap:14px;order:3;width:100%;margin-top:6px}
-            .rail-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%;margin-top:10px;font-size:11px}
-            .rail-mail-wrap,.rail-icp{margin-top:0}
+            .rail-foot{display:flex;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap;width:100%;margin-top:10px;font-size:11px}
+            .rail-icp,.rail-copy{margin-top:0}
             .back-list-btn{top:16px;right:16px}
         }
         @media(prefers-color-scheme: dark){
