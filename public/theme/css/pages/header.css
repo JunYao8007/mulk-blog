@@ -240,14 +240,15 @@
         .rail-foot a:hover{color:var(--m-ink)}
         .rail-icp{display:block;font-size:11px;line-height:1.5;white-space:normal;word-break:break-all}
         .rail-copy{margin-top:4px;font-size:12px}
-        /* 文章页右上角返回上一页按钮 */
+        /* 文章页标题行与正文右边界交叉点处的返回上一页按钮 */
         .back-list-btn{
-            position:fixed;top:56px;right:max(24px,calc((100vw - 640px) / 2 + 16px));z-index:9999;
+            position:fixed;top:39px;right:max(28px,calc((100vw - 860px) / 2));z-index:9999;
             display:none;align-items:center;justify-content:center;width:34px;height:34px;padding:0;
             color:#9ca3af;background:transparent;border:0;text-decoration:none;cursor:pointer;
             transition:color .2s ease;
         }
         body.is-article-page .back-list-btn{display:flex}
+        body.is-article-page .side-to-top{top:98px}
         .back-list-btn svg{width:22px;height:22px}
         .back-list-btn:hover{color:var(--m-ink)}
         @media(min-width:861px){
