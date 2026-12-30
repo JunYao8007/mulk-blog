@@ -92,19 +92,19 @@
                 padding:16px 16px 0;
             }
             .side-to-top{display:none}
-            /* 底部固定胶囊导航 */
+            /* 底部固定导航 */
             .rail-nav{
                 position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);
                 z-index:10000;order:0;width:max-content;max-width:calc(100vw - 24px);
                 flex-direction:row;align-items:center;justify-content:center;gap:2px;
                 margin:0;padding:7px 10px;
                 background:rgba(255,255,255,.94);
-                border:1px solid rgba(0,0,0,.06);border-radius:999px;
+                border:1px solid rgba(0,0,0,.06);border-radius:12px;
                 box-shadow:0 8px 28px rgba(0,0,0,.10),0 2px 6px rgba(0,0,0,.04);
                 backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
             }
             .rail-nav a{
-                padding:6px 12px;border-radius:999px;font-size:14px;
+                padding:6px 12px;border-radius:8px;font-size:14px;
                 transition:color .2s ease,background .2s ease;
             }
             .rail-nav a.active{color:var(--m-ink)}
@@ -144,5 +144,5 @@
         }
         body{font-size:14px}
 
-/* 移动端：为底部胶囊导航与备案版权留出空间 */
+/* 移动端：为底部导航与备案版权留出空间 */
 @media(max-width:860px){ body{ padding-bottom:120px; } }
