@@ -78,6 +78,15 @@ async function main() {
     items = [];
   }
 
+  // 内容与现有文件一致时不改写，避免定时任务产生无意义提交
+  try {
+    const cur = JSON.parse(await readFile(OUT, 'utf8'));
+    if (JSON.stringify(cur.items) === JSON.stringify(items)) {
+      console.log(`[sync-moments] 动态无变化（${items.length} 条）`);
+      return;
+    }
+  } catch {}
+
   const data = {
     source: SOURCE_URL,
     syncedAt: new Date().toISOString(),
