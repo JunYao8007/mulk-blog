@@ -254,15 +254,20 @@
             body{padding-left:220px}
         }
         @media(max-width:860px){
+            body{position:relative}
             .side-rail{
                 position:static;width:auto;top:auto;left:auto;
                 flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 14px;
                 padding:16px 16px 0;
             }
-            .rail-count{margin-top:0}
+            .rail-count{display:none}
             .rail-line,.side-to-top{display:none}
             .rail-nav{flex-direction:row;align-items:center;gap:14px;order:3;width:100%;margin-top:6px}
-            .rail-foot{display:flex;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap;width:100%;margin-top:10px;font-size:11px}
+            .rail-foot{
+                position:absolute;bottom:24px;left:16px;right:16px;
+                display:flex;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap;
+                margin-top:0;font-size:11px;
+            }
             .rail-icp,.rail-copy{margin-top:0}
             .back-list-btn{top:16px;right:16px}
         }
@@ -342,3 +347,6 @@ body{font-size:14px}
 /* 导航靠右，紧挨返回按钮 / 铃铛左侧 */
 .nav-links{ margin-left:auto; margin-right:40px; }
 @media(max-width:600px){ .nav-links{ margin-right:36px; } }
+
+/* 移动端：为页面底部的备案与版权留出空间 */
+@media(max-width:860px){ body{ padding-bottom:72px; } }
