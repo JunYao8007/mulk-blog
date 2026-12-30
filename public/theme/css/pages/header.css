@@ -220,8 +220,8 @@
         .rail-nav a:hover{color:var(--m-ink)}
         .rail-nav a.active{color:var(--m-muted);font-weight:400}
         .rail-nav a.active::after{
-            content:"";position:absolute;left:calc(100% + 4px);bottom:2px;
-            width:5px;height:5px;border-radius:50%;
+            content:"";position:absolute;left:calc(100% + 3px);bottom:3px;
+            width:3px;height:3px;border-radius:50%;
             background:#fe6901;
         }
         .side-to-top{
@@ -264,8 +264,8 @@
             .side-to-top{display:none}
             .rail-nav{flex-direction:row;align-items:center;gap:14px;order:3;width:100%;margin-top:6px}
             .rail-nav a.active::after{
-                left:50%;bottom:-7px;
-                transform:translateX(-50%);width:4px;height:4px;
+                left:50%;bottom:-6px;
+                transform:translateX(-50%);width:3px;height:3px;
             }
             .rail-foot{
                 position:absolute;bottom:24px;left:16px;right:16px;
