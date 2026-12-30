@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import { SITE } from '../consts';
 
 interface Props {
@@ -17,7 +16,6 @@ const {
 } = Astro.props;
 
 const fullTitle = title ? `${title} - ${SITE.title}` : SITE.title;
-const postCount = (await getCollection('posts')).length;
 const year = new Date().getFullYear();
 ---
 
@@ -59,8 +57,6 @@ const year = new Date().getFullYear();
       <a class="rail-brand" href="/">
         <span class="rail-brand-j">J</span><span class="rail-brand-rest">unyao</span><span class="rail-brand-dot">.</span>
       </a>
-      <div class="rail-count">共 {postCount} 篇</div>
-      <div class="rail-line"></div>
       <div class="rail-nav">
         <a href="/" title="首页">首页</a>
         <a href="/blog/" title="文章">文章</a>

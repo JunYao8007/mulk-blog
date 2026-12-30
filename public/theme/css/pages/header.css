@@ -196,7 +196,7 @@
         .notice-link:hover{ color:#000; }
 
 
-        /* 左侧固定文字侧栏：站点名 + 文章数 + 导航 + 页脚，靠顶部对齐 */
+        /* 左侧固定文字侧栏：站点名 + 导航 + 页脚，靠顶部对齐 */
         .side-rail{
             position:fixed;top:56px;left:max(28px,calc((100vw - 860px) / 2));z-index:9999;
             display:flex;flex-direction:column;align-items:flex-start;
@@ -209,20 +209,21 @@
         .rail-brand:hover{color:var(--m-ink);opacity:1}
         .rail-brand-j{color:#fe6901}
         .rail-brand-dot{color:var(--m-ink)}
-        .rail-count{
-            margin-top:6px;font-size:14px;line-height:1.4;color:var(--m-muted);
-        }
-        .rail-line{
-            width:26px;height:1px;background:var(--m-line);margin:20px 0;
-        }
         .rail-nav{
-            display:flex;flex-direction:column;align-items:flex-start;gap:16px;
+            display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:28px;
         }
         .rail-nav a{
+            position:relative;
             font-size:15px;line-height:1.4;color:var(--m-muted);text-decoration:none;
             white-space:nowrap;transition:color .2s ease;
         }
-        .rail-nav a:hover,.rail-nav a.active{color:var(--m-ink);font-weight:600}
+        .rail-nav a:hover{color:var(--m-ink)}
+        .rail-nav a.active{color:var(--m-muted);font-weight:400}
+        .rail-nav a.active::after{
+            content:"";position:absolute;left:calc(100% + 8px);top:50%;
+            transform:translateY(-50%);width:5px;height:5px;border-radius:50%;
+            background:#fe6901;
+        }
         .side-to-top{
             position:fixed;bottom:28px;right:max(28px,calc((100vw - 860px) / 2));z-index:9999;
             display:flex;align-items:center;justify-content:center;gap:5px;
@@ -260,9 +261,9 @@
                 flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 14px;
                 padding:16px 16px 0;
             }
-            .rail-count{display:none}
-            .rail-line,.side-to-top{display:none}
+            .side-to-top{display:none}
             .rail-nav{flex-direction:row;align-items:center;gap:14px;order:3;width:100%;margin-top:6px}
+            .rail-nav a.active::after{left:calc(100% + 5px);width:4px;height:4px}
             .rail-foot{
                 position:absolute;bottom:24px;left:16px;right:16px;
                 display:flex;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap;
@@ -272,9 +273,8 @@
             body.is-article-page .back-list-btn{display:none}
         }
         @media(prefers-color-scheme: dark){
-            .rail-brand,.rail-nav a:hover,.rail-nav a.active,.side-to-top:hover{color:#f4f4f5}
+            .rail-brand,.rail-nav a:hover,.side-to-top:hover{color:#f4f4f5}
             .rail-brand-dot{color:#f4f4f5}
-            .rail-line{background:#3f3f46}
         }
 
         /* 普通导航：随页面滚动，无需为固定导航留白 */
