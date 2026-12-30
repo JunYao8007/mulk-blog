@@ -34,7 +34,6 @@ const isoDate = new Date(entry.data.date.getTime() + 8 * 3600 * 1000).toISOStrin
     <div class="pb-6 text-left animate-fade-in-up">
       <p class="text-xs text-zinc-400 text-left">
         撰于 <time class="mr-2" datetime={isoDate} itemprop="datePublished">{cnDateTime(entry.data.date)}</time>
-        <span>阅读 {entry.data.views}</span>
       </p>
     </div>
 
