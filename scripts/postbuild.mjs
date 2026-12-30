@@ -2,11 +2,11 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFi
 import { join } from 'node:path';
 import { parse } from 'acorn';
 
-// Astro 的 build.format: 'file' 会把 src/pages/blog/index.astro 输出为 dist/blog.html。
-// 额外生成 dist/blog/index.html，让原站的 /blog/ 链接继续可用。
-if (existsSync('dist/blog.html')) {
-  mkdirSync('dist/blog', { recursive: true });
-  copyFileSync('dist/blog.html', 'dist/blog/index.html');
+// Astro 的 build.format: 'file' 会把 src/pages/archive/index.astro 输出为 dist/archive.html。
+// 额外生成 dist/archive/index.html，让 /archive/ 与 /archive 都可访问。
+if (existsSync('dist/archive.html')) {
+  mkdirSync('dist/archive', { recursive: true });
+  copyFileSync('dist/archive.html', 'dist/archive/index.html');
 }
 
 /** 用 acorn 精确定位 JS 注释区间，避免误伤字符串或正则里的 // */
@@ -16,6 +16,7 @@ function stripJsComments(code) {
   try {
     parse(code, { ...opts, sourceType: 'script' });
   } catch {
+    comments.length = 0;
     try {
       parse(code, { ...opts, sourceType: 'module' });
     } catch {

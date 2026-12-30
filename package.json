@@ -5,8 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "sync": "node scripts/sync-moments.mjs",
-    "build": "node scripts/sync-moments.mjs && astro build && node scripts/postbuild.mjs",
+    "build": "astro build && node scripts/postbuild.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "export": "python3 scripts/export-typecho.py"

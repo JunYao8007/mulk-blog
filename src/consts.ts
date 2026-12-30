@@ -3,10 +3,11 @@ export const SITE = {
   description: 'JUNYAO X MULK',
   icp: '鲁ICP备2025180058号 - 3',
   icpUrl: 'https://beian.miit.gov.cn',
+  email: '88635013@qq.com',
 };
 
 // 首页展示篇数
-export const HOME_POSTS = 5;
+export const HOME_POSTS = 8;
 
 // 文章列表页「显示更多」的每页条数
 export const POSTS_PER_PAGE = 10;

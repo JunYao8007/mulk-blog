@@ -6,16 +6,14 @@
     return p || '/';
   };
   var current = normalize(location.pathname);
-  document.querySelectorAll('.side-rail a').forEach(function (a) {
+  document.querySelectorAll('.site-nav a').forEach(function (a) {
     if (current === normalize(a.getAttribute('href') || '/')) a.classList.add('active');
   });
 })();
 
 /* 返回顶部：滚动超过一段距离后淡入显示 */
 (function () {
-  var rail = document.querySelector('.side-rail');
-  if (!rail) return;
-  var toTop = rail.querySelector('.side-to-top');
+  var toTop = document.querySelector('.side-to-top');
   if (!toTop) return;
 
   function sync() {
@@ -29,17 +27,6 @@
   toTop.addEventListener('click', function () {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-  });
-})();
-
-/* 文章页返回上一页 */
-(function () {
-  var back = document.querySelector('.back-list-btn');
-  if (!back) return;
-  back.addEventListener('click', function (e) {
-    e.preventDefault();
-    if (window.history.length > 1) window.history.back();
-    else window.location.href = '/blog';
   });
 })();
 

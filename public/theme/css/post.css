@@ -4,3 +4,5 @@
 
 /* 正文颜色与原 Typecho 一致（zinc-700） */
 #markdown-content.markdown-body{color:#3f3f46}
+/* 正文字体统一为首页同款字体栈 */
+#markdown-content.markdown-body{font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Roboto,sans-serif}

@@ -1,7 +1,7 @@
 ---
-import moments from '../data/moments.json';
+import { moments } from '../data/moments';
 
-const items = moments.items.slice(0, 3);
+const items = moments.slice(0, 3);
 
 function relTime(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime();

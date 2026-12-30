@@ -1,6 +1,11 @@
+/* ===== 文章页底部留白：与首页底部节奏一致，避免列表紧贴页脚 ===== */
+      #pjax-main { padding-bottom: 44px; }
+      @media (max-width: 600px) {
+          #pjax-main { padding-bottom: 36px; }
+      }
 /* ===== 文章页区块标题：小号字距标签 + 细线，两处共用 ===== */
-      .blog-sec-head { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
-      .blog-sec-head .sec-title { flex: none; margin: 0; font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: .14em; color: #6b7280; }
+      .blog-sec-head { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+      .blog-sec-head .sec-title { flex: none; margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 400; line-height: 1.4; letter-spacing: .14em; color: #6b7280; }
       .blog-sec-head .sec-line { flex: 1; height: 1px; background: #eef0f2; }
       .blog-sec-head .sec-meta { flex: none; font-size: 12px; line-height: 1.4; letter-spacing: .02em; color: #9ca3af; }
 /* ===== 文章热力图（小正方形格子组成的长条） ===== */
@@ -23,3 +28,30 @@
           opacity: 0; transform: translate(-50%, -6px); transition: opacity .15s ease;
       }
       .heat-tip.show { opacity: 1; }
+/* ===== 文章清单：与首页文章列表完全一致（标题左、日期右） ===== */
+      .recent-posts {
+          font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", Roboto, sans-serif;
+          -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      }
+      .recent-posts .recent-link {
+          display: flex; align-items: baseline; gap: 12px;
+          padding: 10px 0; line-height: 1.5; font-size: 14.5px;
+      }
+      .recent-posts .recent-title {
+          flex: 0 1 auto; min-width: 0;
+          font-family: inherit;
+          font-size: 14.5px; font-weight: 400; line-height: 1.5;
+          letter-spacing: -.01em; color: #1f1f1f;
+          white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .recent-posts .recent-date {
+          flex: none; margin-left: auto; margin-right: 0; min-width: 0;
+          font-family: inherit; font-size: 13px; line-height: 1.5;
+          letter-spacing: -.01em; color: #8f8f8f; font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+      }
+      @media (max-width: 520px) {
+          .recent-posts .recent-link { font-size: 13.5px; gap: 8px; }
+          .recent-posts .recent-title { font-size: 13.5px; }
+          .recent-posts .recent-date { font-size: 12px; }
+      }

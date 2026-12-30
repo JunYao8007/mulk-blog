@@ -39,10 +39,11 @@ const hasNext = page < totalPages;
             {year !== prev && <li class="recent-year" data-year={year}>{year}</li>}
             <li class="recent-item" itemscope itemtype="http://schema.org/BlogPosting">
               <a class="recent-link" itemprop="url" href={`/${post.data.cid}.html`}>
-                <time class="recent-date" datetime={cnDate(post.data.date)}>{cnMD(post.data.date)}</time>
                 <span class="recent-title" itemprop="name headline">
                   <span class="align-middle">{post.data.title}</span>
                 </span>
+                <span class="recent-badge-slot"></span>
+                <time class="recent-date" datetime={cnDate(post.data.date)}>{cnMD(post.data.date)}</time>
               </a>
             </li>
           </>
@@ -55,7 +56,7 @@ const hasNext = page < totalPages;
 <nav class="pg-nav" style="display:none" data-more-source>
   <span class="pg-btn is-disabled">上一页</span>
   <span class="pg-info">{page} / {totalPages}</span>
-  {hasNext ? <a class="pg-btn" href={`/blog/page/${page + 1}.html`}>下一页</a> : <span class="pg-btn is-disabled">下一页</span>}
+  {hasNext ? <a class="pg-btn" href={`/archive/page/${page + 1}.html`}>下一页</a> : <span class="pg-btn is-disabled">下一页</span>}
 </nav>
 {hasNext && (
   <div class="more-wrap" data-more-wrap>

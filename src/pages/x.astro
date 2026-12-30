@@ -1,55 +1,102 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import moments from '../data/moments.json';
+import { moments } from '../data/moments';
 
-function relTime(iso: string): string {
-  const diff = Date.now() - new Date(iso).getTime();
-  const min = Math.floor(diff / 60000);
-  if (min < 1) return '刚刚';
-  if (min < 60) return `${min}分钟前`;
-  const h = Math.floor(min / 60);
-  if (h < 24) return `${h}小时前`;
-  const d = Math.floor(h / 24);
-  if (d < 30) return `${d}天前`;
-  const mo = Math.floor(d / 30);
-  if (mo < 12) return `${mo}个月前`;
-  return `${Math.floor(mo / 12)}年前`;
-}
+const cnDate = (iso: string) => {
+  const s = new Date(new Date(iso).getTime() + 8 * 3600 * 1000).toISOString();
+  return `${Number(s.slice(5, 7))}月${Number(s.slice(8, 10))}日`;
+};
+const cnDateTime = (iso: string) => {
+  const s = new Date(new Date(iso).getTime() + 8 * 3600 * 1000).toISOString();
+  return s.slice(0, 16);
+};
+const photosCols = (n: number) => (n <= 1 ? 1 : n === 2 ? 2 : 3);
+const PER_PAGE = 10;
 ---
 
-<BaseLayout title="动态" pageCss={['/theme/css/pages/moments.css?v=20261230b', '/theme/css/pages/x.css?v=20261230d']}>
-  <main class="x-page">
-    <ul class="x-list">
-      {
-        moments.items.map((item) => (
-          <li class="x-item">
-            <div class="title">
-              <div>
-                <svg class="cross-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M13 2 5 13h6l-1 9 9-12h-6z" />
-                </svg>
-                动态
-              </div>
-              <div class="cross-time" data-date={item.date}>{relTime(item.date)}</div>
-            </div>
-            <div class="content">
-              <div>
-                <div class="crosstext">{item.text}</div>
-                {item.images.length > 0 && (
-                  <div class="x-photos">
-                    {item.images.map((src) => (
-                      <button type="button" class="x-photo" data-lightbox-src={src}>
-                        <img src={src} alt="" />
-                      </button>
-                    ))}
+<BaseLayout title="动态" pageCss={['/theme/css/pages/x.css?v=20261230c']}>
+  <main class="notes-wrap">
+    <div class="notes-content"></div>
+
+    <div id="comments" class="pb-20">
+      <ol class="comment-list">
+        {
+          moments.map((item, i) => {
+            const id = item.id;
+            const count = item.likes;
+            const cols = photosCols(item.images.length);
+            return (
+              <li id={`comment-${id}`} class={`c-item${i >= PER_PAGE ? ' x-item-hidden' : ''}`}>
+                <div class="c-main">
+                  <div class="c-avatar-wrap">
+                    <img
+                      class="c-avatar"
+                      src="https://q1.qlogo.cn/g?b=qq&nk=88635013&s=100"
+                      alt=""
+                      width="32"
+                      height="32"
+                      loading="lazy"
+                      title={cnDate(item.date)}
+                    />
+                    <span class="c-verified" title="博主">
+                      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                        <path d="M12 1.6l2.7 2.3 3.4-.7.7 3.4 3 1.8-1.6 3.1 1.6 3.1-3 1.8-.7 3.4-3.4-.7L12 22.4l-2.7-2.3-3.4.7-.7-3.4-3-1.8L3.8 12.5 2.2 9.4l3-1.8.7-3.4 3.4.7z" fill="#3b82f6" stroke="#fff" stroke-width="1.6" />
+                        <path d="M8.3 12.1l2.5 2.5 4.9-5.1" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
                   </div>
-                )}
-              </div>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
+                  <div class="c-body">
+                    <div class="c-head">
+                      <span class="c-name">Junyao</span>
+                    </div>
+                    <div class="c-content">
+                      {item.text.split('\n').map((line) => <p>{line}</p>)}
+                      {item.images.length > 0 && (
+                        <div class={`note-photos cols-${cols}`}>
+                          {item.images.map((src) => <img src={src} alt="" />)}
+                        </div>
+                      )}
+                    </div>
+                    <div class="c-meta">
+                      <button
+                        type="button"
+                        class="c-upvote upvote-btn"
+                        data-type="comment"
+                        data-id={id}
+                        data-count={count}
+                        title="赞一下"
+                        aria-label="赞一下"
+                      >
+                        <span class="upvote-ico">
+                          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="17 11 12 6 7 11"></polyline>
+                            <polyline points="17 18 12 13 7 18"></polyline>
+                          </svg>
+                        </span>
+                        <span class="upvote-sep"></span>
+                        <span class="upvote-count">{count}</span>
+                      </button>
+                      <time class="c-time" datetime={cnDateTime(item.date)}>{cnDate(item.date)}</time>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ol>
+      {moments.length > PER_PAGE && (
+        <div class="more-wrap" data-x-more-wrap>
+          <button type="button" class="more-btn" data-x-more-btn data-x-more-step={PER_PAGE}>显示更多</button>
+        </div>
+      )}
+    </div>
   </main>
-  <script is:inline src="/theme/js/moments.js?v=20261230b"></script>
+
+  <div class="note-lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+    <button type="button" class="note-lightbox-close" aria-label="关闭">×</button>
+    <img alt="" />
+  </div>
+
+  <script is:inline src="/theme/js/x-page.js?v=20261230b"></script>
 </BaseLayout>

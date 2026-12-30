@@ -1,54 +1,172 @@
-/* 动态单页：沿用首页动态卡片的原样式，纵向铺开全部动态 */
-.x-page {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 48px 16px 80px;
+/* 动态单页：与原站 mulk.cn/x.html 一致的聊天气泡样式 */
+.notes-wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 24px 20px;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", Roboto, sans-serif;
 }
-.x-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+.notes-content {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--m-ink);
+  margin-bottom: 24px;
 }
-.x-photos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 10px;
+
+#comments { display: flex; flex-direction: column; }
+#comments .comment-list { margin: 0; padding: 0; list-style: none; }
+#comments .c-item { margin: 0 0 1.75rem; }
+#comments .c-item:last-child { margin-bottom: 0; }
+#comments .c-item.x-item-hidden { display: none; }
+#comments .more-wrap { margin: 8px 0 0; }
+#comments .c-main { display: flex; align-items: flex-start; gap: .5rem; }
+#comments .c-avatar-wrap {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
 }
-.x-photo {
-    display: block;
-    flex: none;
-    width: 116px;
-    height: 116px;
-    padding: 0;
-    border: 0;
-    border-radius: 10px;
-    overflow: hidden;
-    background: var(--m-card);
-    cursor: zoom-in;
+#comments .c-avatar {
+  width: 32px;
+  height: 32px;
+  max-width: 32px;
+  object-fit: cover;
+  display: block;
+  border-radius: 5px;
 }
-.x-photo:only-child {
-    width: 180px;
-    height: auto;
+#comments .c-verified {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
 }
-.x-photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+#comments .c-verified svg { display: block; width: 14px; height: 14px; }
+#comments .c-body { flex: 1; min-width: 0; }
+#comments .c-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: .25rem;
+  min-height: 20px;
 }
+#comments .c-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #374151;
+  word-break: break-all;
+}
+#comments .c-content {
+  position: relative;
+  display: inline-block;
+  max-width: 88%;
+  padding: .4rem .72rem;
+  background: #fff;
+  border: 1px solid #d4d4d8;
+  border-radius: 10px;
+  box-shadow: none;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #374151;
+  text-align: left;
+  word-break: break-word;
+}
+#comments .c-content::before,
+#comments .c-content::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border: 1px solid #d4d4d8;
+  transform: rotate(45deg);
+}
+#comments .c-content::before { left: -5px; border-top: 0; border-right: 0; }
+#comments .c-content::after { display: none; }
+#comments .c-content p { margin: 0; line-height: 1.5; }
+#comments .c-content p:last-child { margin-bottom: 0; }
+#comments .c-content img { max-width: 100%; height: auto; border-radius: 5px; vertical-align: middle; }
+#comments .c-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 18px;
+  margin-top: 4px;
+}
+#comments .c-time {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #9ca3af;
+}
+
+/* 图片网格与灯箱 */
+.notes-wrap #comments .c-content img { max-width: 160px; max-height: 160px; width: auto; height: auto; border-radius: 8px; }
+.notes-wrap #comments .note-photos { display: grid; gap: 6px; margin-top: 8px; width: fit-content; max-width: 100%; }
+.notes-wrap #comments .note-photos.cols-1 { grid-template-columns: 160px; width: 160px; }
+.notes-wrap #comments .note-photos.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 200px; }
+.notes-wrap #comments .note-photos.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 260px; }
+.notes-wrap #comments .note-photos img {
+  display: block; width: 100%; height: auto; aspect-ratio: 1;
+  object-fit: cover; border-radius: 8px; cursor: zoom-in;
+}
+.note-lightbox {
+  position: fixed; inset: 0; z-index: 100000;
+  display: none; align-items: center; justify-content: center;
+  padding: 5vh 5vw; background: rgba(0, 0, 0, .82); cursor: zoom-out;
+}
+.note-lightbox.show { display: flex; }
+.note-lightbox-close {
+  position: absolute; top: 16px; right: 20px;
+  width: 28px; height: 28px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, .12); border: 0; border-radius: 50%;
+  color: #fff; font-size: 19px; line-height: 1; cursor: pointer;
+  transition: background .2s ease;
+}
+.note-lightbox-close:hover { background: rgba(255, 255, 255, .28); }
+.note-lightbox img {
+  max-width: 90vw; max-height: 90vh; width: auto; height: auto;
+  object-fit: contain; border-radius: 8px; cursor: default;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .4);
+}
+
+/* 点赞按钮 */
+#comments .c-upvote {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 0; border: 0; background: transparent; color: #9ca3af;
+  font-size: 12px; line-height: 1.4; cursor: pointer;
+  transition: color .2s ease, transform .2s ease;
+}
+#comments .c-upvote:hover:not(:disabled) { color: #e11d48; transform: translateY(-1px); }
+#comments .c-upvote.voted { color: #e11d48; cursor: default; }
+#comments .c-upvote .upvote-ico { display: inline-flex; width: 12px; height: 12px; }
+#comments .c-upvote .upvote-ico svg { display: block; width: 12px; height: 12px; }
+#comments .c-upvote .upvote-sep { display: none; }
+#comments .c-upvote .upvote-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
+}
+
 @media (max-width: 640px) {
-    .x-page { padding: 36px 16px 80px; }
-    .x-photo {
-        width: calc((100% - 16px) / 3);
-        height: auto;
-        aspect-ratio: 1;
-    }
-    .x-photo:only-child {
-        width: 180px;
-        aspect-ratio: auto;
-    }
+  .notes-wrap { padding: 28px 16px 60px; }
+  #comments .c-avatar-wrap { width: 28px; height: 28px; flex-basis: 28px; border-radius: 5px; }
+  #comments .c-avatar { width: 28px; height: 28px; max-width: 28px; }
+  #comments .c-content { max-width: 92%; }
+}
+@media (prefers-color-scheme: dark) {
+  #comments .c-avatar-wrap { border-color: #475569; background: #1e293b; }
+  #comments .c-name, #comments .c-content { color: #d4d4d8; }
+  #comments .c-content { background: #27272a; border-color: #3f3f46; }
+  #comments .c-content::before, #comments .c-content::after { background: #27272a; border-color: #3f3f46; }
+  #comments .c-time { color: #71717a; }
+  #comments .c-upvote.voted { color: #fda4af; }
 }
