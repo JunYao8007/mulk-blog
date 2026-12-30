@@ -19,7 +19,7 @@ npm run preview  # 预览构建结果
 
 | 路径 | 内容 |
 |---|---|
-| `/` | 首页：动态卡片、文章时间线 |
+| `/` | 首页：简介、Listening to、动态卡片、文章时间线 |
 | `/blog/`、`/blog.html` | 文章列表、热力图、最近文章 |
 | `/<cid>.html` | 文章详情（无评论、无点赞、无随机推荐） |
 | `/x.html` | 动态（从原站同步，卡片样式 + 本页图片弹窗） |
@@ -41,9 +41,10 @@ npm run preview  # 预览构建结果
   php scripts/export-theme-data.php /path/to/blog/mulk
   ```
   前者生成文章 Markdown；后者生成足迹 JSON。
-- **站点信息**：`src/consts.ts`（标题、备案号、首页与文章列表篇数）。
+- **站点信息**：`src/consts.ts`（标题、备案号、首页与文章列表篇数、首页歌曲）。
 - **主题样式**：`public/theme/`（直接复制自原主题，页面内联样式抽到 `public/theme/css/pages/`；文章正文字号在 `public/theme/css/post.css` 中调为 14px）。
 
 ## 静态化说明
 
 - 阅读量为导出时的静态快照，不再递增。
+- 首页歌曲为静态轮换列表，点击跳转网易云音乐。

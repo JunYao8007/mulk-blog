@@ -2,17 +2,40 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MomentsCard from '../components/MomentsCard.astro';
-import { HOME_POSTS } from '../consts';
+import { HOME_POSTS, HOME_SONGS } from '../consts';
 
 const posts = (await getCollection('posts'))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, HOME_POSTS);
+
+const songsAttr = JSON.stringify(HOME_SONGS)
+  .replace(/&/g, '\\u0026')
+  .replace(/</g, '\\u003c')
+  .replace(/>/g, '\\u003e')
+  .replace(/'/g, '\\u0027');
 ---
 
-<BaseLayout pageCss={['/theme/css/pages/home.css', '/theme/css/pages/moments.css?v=20261230b']}>
+<BaseLayout pageCss={['/theme/css/pages/home.css?v=20261230g', '/theme/css/pages/moments.css?v=20261230b']}>
   <main id="pjax-main" class="content-wrap">
     <section class="about2">
       <div class="home-hero">
+        <p class="home-hero-desc">造价工程师 <br />热爱极简主义 探索 公路车 长板 🗿<a href="/map.html">逛博物馆</a></p>
+        <a
+          class="home-listening"
+          href={HOME_SONGS[0].url}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-songs={songsAttr}
+        >
+          <span class="home-listening-lead">Listening to</span>
+          <span class="home-listening-stack">
+            <span class="home-listening-song">
+              <img src={HOME_SONGS[0].art} alt="" />
+              <span class="home-listening-title">{HOME_SONGS[0].title}</span>
+              <span class="home-listening-artist">{HOME_SONGS[0].artist}</span>
+            </span>
+          </span>
+        </a>
         <div class="home-moments">
           <MomentsCard />
         </div>
@@ -41,4 +64,5 @@ const posts = (await getCollection('posts'))
       </div>
     </section>
   </main>
+  <script is:inline src="/theme/js/home-inline.js"></script>
 </BaseLayout>

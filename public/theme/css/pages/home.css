@@ -60,6 +60,45 @@
         .home-hero{
             text-align:center;padding:0 0 30px;margin-top:0;
         }
+        .home-hero .home-hero-desc{
+            max-width:640px;margin:0 auto;
+            font-size:14px;line-height:1.9;color:var(--m-ink-2);
+            text-align:center;
+        }
+        .home-hero .home-hero-desc a{
+            color:var(--m-ink);text-decoration:underline;
+            text-underline-offset:3px;text-decoration-color:var(--m-muted);
+        }
+        .home-hero .home-hero-desc a:hover{color:#fe6901;text-decoration-color:#fe6901}
+        .home-listening{
+            display:inline-flex;align-items:center;justify-content:center;gap:8px;
+            margin:14px auto 0;font-size:13px;line-height:1.4;
+            color:var(--m-muted);text-decoration:none;
+        }
+        .home-listening-lead{white-space:nowrap}
+        .home-listening-stack{display:inline-grid;min-width:0}
+        .home-listening-song{
+            grid-area:1/1;display:inline-flex;align-items:center;gap:6px;min-width:0;
+            transition:opacity .55s,transform .55s cubic-bezier(.22,1,.36,1),filter .55s;
+        }
+        .home-listening-song.enter{opacity:0;filter:blur(2px);transform:translateY(.75em)}
+        .home-listening-song.leave{opacity:0;filter:blur(2px);transform:translateY(-.75em)}
+        .home-listening-song img{
+            width:16px;height:16px;flex:none;border-radius:4px;object-fit:cover;
+        }
+        .home-listening-title{
+            color:var(--m-ink);font-weight:500;white-space:nowrap;
+            overflow:hidden;text-overflow:ellipsis;transition:color .2s;
+        }
+        .home-listening-artist{
+            min-width:0;color:var(--m-muted);white-space:nowrap;
+            overflow:hidden;text-overflow:ellipsis;
+        }
+        .home-listening:hover .home-listening-title{color:#fe6901}
+        @media(prefers-reduced-motion:reduce){
+            .home-listening-song.enter,.home-listening-song.leave{filter:none;transform:none}
+        }
+        .home-hero .home-moments{margin-top:28px}
         .about2-right{ min-width:0; margin-top:28px; padding-top:0; border-top:0; }
 
         /* 首页时间线：文章 + 动态 */
@@ -86,6 +125,8 @@
         .dark .about2-right{border-color:#3f3f46}
         @media(max-width:600px){
             .home-hero{ padding:0 0 24px; margin-top:0; }
+            .home-listening{ font-size:12px; gap:6px; }
+            .home-hero .home-moments{margin-top:22px}
             .about2-right{ margin-top:22px; padding-top:18px; }
             .tl-item{ grid-template-columns:40px minmax(0,1fr); gap:8px; }
         }
