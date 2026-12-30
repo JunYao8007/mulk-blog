@@ -26,7 +26,7 @@ npm run preview  # 预览构建结果
 | `/map.html` | 足迹地球（仅保留功能页，导航中无入口） |
 | `/404.html` | 404 |
 
-顶部与侧边导航一致，仅保留「文章 / 关于」。
+侧边栏为左侧固定文字导航（`zhuo.re` 风格）：站点名 + 文章总数 +「首页 / 文章 / 关于 / 友链」，顶部横条已移除；友链外链至 `https://mulk.cn/friend.html`。
 
 已取消并删除相关代码：评论、留言页 `/message.html`、动态页 `/x.html`、链接页 `/friend.html`、读书页 `/read.html` 与首页书架、涂鸦页 `/graffiti.html`、物品页 `/item.html`、相册站 `photo.mulk.cn` 迁移；首页访客编号、时间线元信息、随机文章推荐、文章点赞均已移除。
 
