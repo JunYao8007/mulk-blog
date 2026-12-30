@@ -86,18 +86,16 @@
         }
         @media(max-width:860px){
             body{position:relative}
-            .side-rail{
-                position:static;width:auto;top:auto;left:auto;
-                flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 14px;
-                padding:16px 16px 0;
-            }
+            .side-rail{display:contents}
+            .rail-brand{display:block;padding:16px 16px 0}
             .side-to-top{display:none}
-            /* 底部固定导航 */
+            /* 顶部固定导航 */
             .rail-nav{
-                position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);
-                z-index:10000;order:0;width:max-content;max-width:calc(100vw - 24px);
+                position:sticky;top:12px;
+                z-index:10000;
+                width:auto;margin:10px 12px 0;
                 flex-direction:row;align-items:center;justify-content:center;gap:2px;
-                margin:0;padding:7px 10px;
+                padding:7px 10px;
                 background:rgba(255,255,255,.94);
                 border:1px solid rgba(0,0,0,.06);border-radius:12px;
                 box-shadow:0 8px 28px rgba(0,0,0,.10),0 2px 6px rgba(0,0,0,.04);
@@ -113,7 +111,7 @@
                 transform:translateX(-50%);width:3px;height:3px;
             }
             .rail-foot{
-                position:absolute;bottom:80px;left:16px;right:16px;
+                position:absolute;bottom:24px;left:16px;right:16px;
                 display:flex;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap;
                 margin-top:0;font-size:11px;
             }
@@ -144,5 +142,5 @@
         }
         body{font-size:14px}
 
-/* 移动端：为底部导航与备案版权留出空间 */
-@media(max-width:860px){ body{ padding-bottom:120px; } }
+/* 移动端：为页面底部的备案版权留出空间 */
+@media(max-width:860px){ body{ padding-bottom:72px; } }
