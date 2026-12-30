@@ -89,25 +89,22 @@
             .side-rail{display:contents}
             .rail-brand{display:block;padding:16px 16px 0}
             .side-to-top{display:none}
-            /* 顶部固定导航 */
+            /* 顶部固定纯文字导航 */
             .rail-nav{
-                position:sticky;top:12px;
+                position:sticky;top:0;
                 z-index:10000;
-                width:auto;margin:10px 12px 0;
-                flex-direction:row;align-items:center;justify-content:center;gap:2px;
-                padding:7px 10px;
-                background:rgba(255,255,255,.94);
-                border:1px solid rgba(0,0,0,.06);border-radius:12px;
-                box-shadow:0 8px 28px rgba(0,0,0,.10),0 2px 6px rgba(0,0,0,.04);
-                backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+                width:auto;margin:8px 16px 0;
+                flex-direction:row;align-items:center;justify-content:flex-start;gap:22px;
+                padding:6px 0;
+                background:var(--m-paper);
             }
             .rail-nav a{
-                padding:6px 12px;border-radius:8px;font-size:14px;
-                transition:color .2s ease,background .2s ease;
+                padding:0;font-size:14px;
+                transition:color .2s ease;
             }
             .rail-nav a.active{color:var(--m-ink)}
             .rail-nav a.active::after{
-                left:50%;bottom:-3px;
+                left:50%;bottom:-5px;
                 transform:translateX(-50%);width:3px;height:3px;
             }
             .rail-foot{
@@ -119,14 +116,13 @@
             body.is-article-page .back-list-btn{display:none}
         }
         @media(max-width:380px){
-            .rail-nav a{padding:6px 9px;font-size:13px}
+            .rail-nav{gap:18px}
         }
         @media(prefers-color-scheme: dark){
             .rail-brand,.rail-nav a:hover,.side-to-top:hover{color:#f4f4f5}
             .rail-brand-dot{color:#f4f4f5}
         }
         @media(max-width:860px) and (prefers-color-scheme: dark){
-            .rail-nav{background:rgba(24,24,27,.94);border-color:rgba(255,255,255,.10)}
             .rail-nav a.active{color:#f4f4f5}
         }
 
