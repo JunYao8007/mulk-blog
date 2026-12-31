@@ -16,7 +16,18 @@
     moreBtn.addEventListener('click', function () {
       var hidden = document.querySelectorAll('#comments .c-item.x-item-hidden');
       var n = Math.min(step, hidden.length);
-      for (var k = 0; k < n; k++) hidden[k].classList.remove('x-item-hidden');
+      var shown = [];
+      for (var k = 0; k < n; k++) {
+        hidden[k].classList.remove('x-item-hidden');
+        hidden[k].classList.add('reveal-item');
+        hidden[k].style.setProperty('--reveal-delay', (k * 50) + 'ms');
+        shown.push(hidden[k]);
+      }
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          shown.forEach(function (el) { el.classList.add('is-in'); });
+        });
+      });
       if (n >= hidden.length) hideMore();
     });
   }

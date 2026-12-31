@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { reading, readingBadge, readingPercent } from '../data/reading';
+
+const { books, notes, syncedAt } = reading;
+const QUOTE_STEP = 10;
+const finishedCount = books.filter((b) => b.finished || b.progress >= 100).length;
+const readingCount = books.length - finishedCount;
+const day = (syncedAt || '').slice(0, 10);
+---
+
+<BaseLayout title="读书" pageCss={['/theme/css/pages/read.css?v=20261231d']}>
+  <main class="wr-wrap">
+    <div class="wr-head"></div>
+
+    <div class="wr-sec">
+      <p class="wr-sec-title">书架</p>
+      {books.length > 0 ? (
+        <div class="wr-grid">
+          {books.map((b) => (
+            <div class="wr-book">
+              <div class="wr-cover-box" data-title={b.title}>
+                <div class="wr-badge">{readingBadge(b)}</div>
+                <img
+                  class="wr-cover"
+                  src={b.cover}
+                  alt={b.title}
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  onerror="var b=this.parentNode;b.classList.add('is-broken');this.remove();"
+                />
+              </div>
+              <b>{b.title}</b>
+              <span>{b.author}</span>
+              <div class="wr-prog">
+                <div class="wr-prog-track">
+                  <div class="wr-prog-fill" style={`width:${readingPercent(b)}%`} />
+                </div>
+              </div>
+              <span>第 {b.currentChapter} / {b.totalChapters} 章&nbsp;·&nbsp;<b style="color:#c8a06a;font-weight:600;">{readingPercent(b)}%</b></span>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="wr-empty">书架空空的</div>
+      )}
+    </div>
+
+    <div class="wr-sec">
+      <p class="wr-sec-title">笔记和划线</p>
+      {notes.length > 0 ? (
+        notes.map((n) => (
+          <div class="wr-nb">
+            <div class="wr-nb-head">
+              <b class="wr-nb-title">{n.title}</b>
+              <span class="wr-nb-meta">划线 {n.highlightCount} · 想法 {n.thoughtCount}</span>
+            </div>
+            {n.items.map((it, i) =>
+              it.type === 'thought' ? (
+                <div class={`wr-thought${i >= QUOTE_STEP ? ' wr-quote-hidden' : ''}`}>
+                  {it.quote && <div class="wr-quote-text">{it.quote}</div>}
+                  <div class="wr-thought-text">{it.text}</div>
+                  {it.chapter && <div class="wr-quote-chap">—— {it.chapter}</div>}
+                </div>
+              ) : (
+                <div class={`wr-quote${i >= QUOTE_STEP ? ' wr-quote-hidden' : ''}`}>
+                  <div class="wr-quote-text">{it.text}</div>
+                  {it.chapter && <div class="wr-quote-chap">—— {it.chapter}</div>}
+                </div>
+              )
+            )}
+            {n.items.length > QUOTE_STEP && (
+              <div class="wr-more">
+                <button type="button" class="wr-more-btn" data-step={QUOTE_STEP}>
+                  展开更多划线（还有 {n.items.length - QUOTE_STEP} 条）
+                </button>
+              </div>
+            )}
+          </div>
+        ))
+      ) : (
+        <div class="wr-empty">还没有笔记和划线</div>
+      )}
+    </div>
+
+  </main>
+
+  <script is:inline>
+    (function () {
+      var btns = document.querySelectorAll('.wr-more-btn');
+      Array.prototype.forEach.call(btns, function (btn) {
+        btn.addEventListener('click', function () {
+          var wrap = btn.parentNode.parentNode;
+          var step = parseInt(btn.getAttribute('data-step'), 10) || 10;
+          var hidden = wrap.querySelectorAll('.wr-quote-hidden');
+          var n = Math.min(step, hidden.length);
+          for (var i = 0; i < n; i++) hidden[i].classList.remove('wr-quote-hidden');
+          if (n >= hidden.length) {
+            btn.parentNode.removeChild(btn);
+          } else {
+            btn.textContent = '展开更多划线（还有 ' + (hidden.length - n) + ' 条）';
+          }
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

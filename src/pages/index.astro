@@ -2,16 +2,17 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { HOME_POSTS } from '../consts';
+import { reading, readingBadge } from '../data/reading';
 
 const posts = (await getCollection('posts'))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, HOME_POSTS);
 
 const cnDate = (d: Date) => new Date(d.getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
-const cnMD = (d: Date) => cnDate(d).slice(5).replace('-', '/');
+const books = reading.books;
 ---
 
-<BaseLayout pageCss={['/theme/css/pages/home.css?v=20261230ab']}>
+<BaseLayout pageCss={['/theme/css/pages/home.css?v=20261231k']}>
   <svg id="cord-layer" aria-hidden="true">
     <path id="cord-connected" fill="none" stroke="#c0c0c0" stroke-width="1.2" stroke-linecap="round" />
     <path id="cord-outlet-tail" fill="none" stroke="#c0c0c0" stroke-width="1.2" stroke-linecap="round" style="display:none;" />
@@ -22,7 +23,7 @@ const cnMD = (d: Date) => cnDate(d).slice(5).replace('-', '/');
     <section class="portfolio-column" aria-label="Junyao 介绍">
       <div class="hero-stage" id="hero-stage">
         <div class="mac-wrapper" id="mac-wrapper">
-          <button type="button" class="reconnect-btn" id="reconnect-btn" tabindex="-1">Reconnect</button>
+          <button type="button" class="reconnect-btn" id="reconnect-btn" tabindex="-1">重新连接</button>
           <div
             class="mac-body"
             id="mac-body"
@@ -118,7 +119,7 @@ const cnMD = (d: Date) => cnDate(d).slice(5).replace('-', '/');
               <a class="post-row" href={`/${post.data.cid}.html`}>
                 <span class="post-name">{post.data.title}</span>
                 <span class="recent-badge-slot"></span>
-                <span class="post-meta">{cnMD(post.data.date)}</span>
+                <span class="post-meta">{cnDate(post.data.date).slice(5)}</span>
               </a>
             </li>
           ))
@@ -128,7 +129,27 @@ const cnMD = (d: Date) => cnDate(d).slice(5).replace('-', '/');
         查看更多
       </a>
     </section>
+
+    {books.length > 0 && (
+      <section class="book-shelf-section" aria-label="书架">
+        <div class="book-shelf-head">
+          <h2 class="book-shelf-title">书架</h2>
+          <a class="book-shelf-all" href="/read.html">查看全部</a>
+        </div>
+        <div class="book-dock" id="book-dock">
+          <div class="book-dock-inner">
+            {books.map((b) => (
+              <a class="book-dock-item" href="/read.html" title={`${b.title} · ${b.author} · ${readingBadge(b)}`}>
+                <img class="book-dock-cover" src={b.cover} alt={b.title} draggable="false" width="48" height="64" loading="lazy" decoding="async" />
+                <span class="bk-badge">{readingBadge(b)}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
   </main>
 
   <script is:inline src="/theme/js/retro-home.js?v=20261230b"></script>
+  <script is:inline src="/theme/js/book-dock.js?v=20261231a"></script>
 </BaseLayout>

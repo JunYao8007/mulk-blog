@@ -4,7 +4,7 @@ import { moments } from '../data/moments';
 
 const cnDate = (iso: string) => {
   const s = new Date(new Date(iso).getTime() + 8 * 3600 * 1000).toISOString();
-  return `${Number(s.slice(5, 7))}月${Number(s.slice(8, 10))}日`;
+  return `${s.slice(0, 4)}年${Number(s.slice(5, 7))}月${Number(s.slice(8, 10))}日`;
 };
 const cnDateTime = (iso: string) => {
   const s = new Date(new Date(iso).getTime() + 8 * 3600 * 1000).toISOString();
@@ -14,7 +14,7 @@ const photosCols = (n: number) => (n <= 1 ? 1 : n === 2 ? 2 : 3);
 const PER_PAGE = 10;
 ---
 
-<BaseLayout title="动态" pageCss={['/theme/css/pages/x.css?v=20261230e']}>
+<BaseLayout title="动态" pageCss={['/theme/css/pages/x.css?v=20261231f']}>
   <main class="notes-wrap">
     <div class="notes-content"></div>
 
@@ -47,6 +47,7 @@ const PER_PAGE = 10;
                   <div class="c-body">
                     <div class="c-head">
                       <span class="c-name">Junyao</span>
+                      <time class="c-time" datetime={cnDateTime(item.date)}>{cnDate(item.date)}</time>
                     </div>
                     <div class="c-content">
                       {item.text.split('\n').map((line) => <p>{line}</p>)}
@@ -55,9 +56,6 @@ const PER_PAGE = 10;
                           {item.images.map((src) => <img src={src} alt="" />)}
                         </div>
                       )}
-                    </div>
-                    <div class="c-meta">
-                      <time class="c-time" datetime={cnDateTime(item.date)}>{cnDate(item.date)}</time>
                     </div>
                   </div>
                 </div>
@@ -79,5 +77,5 @@ const PER_PAGE = 10;
     <img alt="" />
   </div>
 
-  <script is:inline src="/theme/js/x-page.js?v=20261230c"></script>
+  <script is:inline src="/theme/js/x-page.js?v=20261231a"></script>
 </BaseLayout>

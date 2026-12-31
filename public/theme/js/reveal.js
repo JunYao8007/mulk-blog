@@ -11,7 +11,27 @@
     '.tl-item',
     '.about-title',
     '.about-meta-row',
-    '.about-section'
+    '.about-section',
+    '.greeting-wrap',
+    '.bio-text',
+    '.post-list-head',
+    'ul.post-rows > li',
+    '.more-link',
+    '#comments .c-item:not(.x-item-hidden)',
+    '.nei-wrap h1',
+    '.nei-group-title',
+    '.nei-contact-item',
+    '.nei-apply',
+    '.nf-art',
+    '.nf-kicker',
+    '.nf-title',
+    '.nf-desc',
+    '.nf-actions',
+    '.book-shelf-head',
+    '.book-dock',
+    '.wr-sec-title',
+    '.wr-book' ,
+    '.wr-nb'
   ].join(',');
   function init() {
     if (window.__armRevealFallback) window.__armRevealFallback();

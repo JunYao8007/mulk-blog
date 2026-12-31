@@ -1,15 +1,22 @@
-  /* 全站统一使用首页字体栈与抗锯齿（覆盖全局默认 ui-sans-serif） */
+@font-face{
+    font-family:'JetBrains Mono';
+    font-style:normal;
+    font-weight:400;
+    font-display:swap;
+    src:url('/theme/fonts/jetbrains-mono-latin-400.woff2') format('woff2');
+  }
+    /* 全站统一使用首页字体栈与抗锯齿（覆盖全局默认 ui-sans-serif） */
   html:root,body{
-    font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Roboto,sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif;
     -webkit-font-smoothing:antialiased;
     -moz-osx-font-smoothing:grayscale;
   }
   :root{
     --m-paper:#ffffff;
     --m-card:#f7f7f7;
-    --m-ink:#111111;
-    --m-ink-2:#555555;
-    --m-muted:#9ca3af;
+    --m-ink:#000000;
+    --m-ink-2:#000000;
+    --m-muted:#000000;
     --m-line:#e5e7eb;
     --m-accent:#c8a06a;
     --m-accent-soft:#e5e7eb;
@@ -62,14 +69,10 @@
   }
   .site-nav a:hover{color:var(--m-ink)}
   .site-nav a.active{color:var(--m-ink-2);font-weight:500}
-  .site-nav a.active::after{
-    content:"";position:absolute;left:calc(100% + 3px);bottom:3px;
-    width:3px;height:3px;border-radius:50%;background:#fe6901;
-  }
   .site-footer{margin-top:auto;padding:0 0 28px}
   .site-footer-inner{
     display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;
-    font-size:11px;line-height:1.7;color:var(--m-muted);
+    font-size:12px;line-height:1.7;color:var(--m-muted);
   }
   .site-icp,.site-copy a{color:var(--m-muted);text-decoration:none;transition:color .2s ease}
   .site-icp:hover,.site-copy a:hover{color:var(--m-ink)}
@@ -109,7 +112,7 @@
   }
   .mail-card-stamp::after{content:"✦";position:absolute;right:-10px;bottom:-4px;color:#111;font-size:10px}
   .mail-card-stamp img{width:34px;height:34px;border-radius:50%;object-fit:cover;display:block}
-  .mail-card-stamp-text{margin-top:5px;font-size:7px;letter-spacing:.1em;color:#666;text-align:center;line-height:1.2;white-space:nowrap}
+  .mail-card-stamp-text{margin-top:5px;font-size:7px;letter-spacing:.1em;color:#000;text-align:center;line-height:1.2;white-space:nowrap}
   .mail-card-to{display:block;margin-top:14px;font-size:9px;color:#a3a3a3;line-height:1}
   .mail-card-mail-big{
     display:block;margin-top:5px;font-size:15px;font-weight:700;color:#111;
@@ -126,17 +129,17 @@
     font-size:11px;line-height:1;white-space:nowrap;font-family:inherit;
   }
   .last-read-btn{
-    gap:4px;border:1px solid #e5e7eb;background:#f4f4f5;color:#71717a;
+    gap:4px;border:1px solid #e5e7eb;background:#f4f4f5;color:#000;
     cursor:pointer;transition:background .2s ease,color .2s ease;
   }
-  .last-read-btn:hover{background:#e4e4e7;color:#27272a}
+  .last-read-btn:hover{background:#e4e4e7;color:#000}
   .last-read-arrow{
     display:inline-flex;align-items:center;justify-content:center;
     width:12px;height:12px;flex:none;
   }
   .last-read-arrow svg{display:block;width:12px;height:12px}
   .last-read-done{
-    border:1px solid #bbf7d0;background:#dcfce7;color:#16a34a;font-weight:500;
+    border:1px solid #bbf7d0;background:#dcfce7;color:#000;font-weight:500;
   }
 
   /* 悬浮返回顶部与文章页返回按钮，贴合 640px 主栏 */
@@ -159,14 +162,14 @@
     .site-header{padding-top:20px}
     .site-header-inner{gap:12px}
     .site-nav{gap:16px}
-    .site-nav a{font-size:13px}
+    .site-nav a{font-size:14px}
     .site-footer{padding-bottom:64px}
     .mail-wrap{display:none}
     .side-to-top{display:none}
   }
   @media(prefers-color-scheme:dark){
-    .site-brand,.site-nav a:hover,.side-to-top:hover{color:#f4f4f5}
-    .site-nav a.active{color:#f4f4f5}
+    .site-brand,.site-nav a:hover,.side-to-top:hover{color:#000}
+    .site-nav a.active{color:#000}
   }
   @media(max-width:600px){
     .nav-smiley{display:none}

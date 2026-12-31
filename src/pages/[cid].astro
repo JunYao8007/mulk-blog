@@ -25,15 +25,15 @@ const isoDate = new Date(entry.data.date.getTime() + 8 * 3600 * 1000).toISOStrin
   isArticle={true}
   pageCss={[
     '/theme/assets/markdown/github-markdown-light.css?v=20261127b',
-    '/theme/css/post.css?v=20261230a',
+    '/theme/css/post.css?v=20261231g',
   ]}
 >
   <div id="pjax-main" class="pt-10 px-5 mx-auto max-w-screen-sm pb-4">
     <h1 class="text-black dark:text-zinc-100 text-2xl text-left animate-fade-in-up mb-3">{entry.data.title}</h1>
 
     <div class="pb-6 text-left animate-fade-in-up">
-      <p class="text-xs text-zinc-400 text-left">
-        撰于 <time class="mr-2" datetime={isoDate} itemprop="datePublished">{cnDateTime(entry.data.date)}</time>
+      <p class="text-sm text-left post-meta-line">
+        撰于 <time class="mr-2" datetime={isoDate} itemprop="datePublished">{cnDateTime(entry.data.date).slice(0, 10)}</time>
       </p>
     </div>
 

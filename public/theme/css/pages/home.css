@@ -5,9 +5,9 @@ body:has(.retro-home) {
 }
 :root {
   --r-bg: #ffffff;
-  --r-text: #1f1f1f;
-  --r-muted: #666666;
-  --r-subtle: #8f8f8f;
+  --r-text: #000000;
+  --r-muted: #000000;
+  --r-subtle: #000000;
   --r-divider: #e0e0e0;
 }
 #cord-layer {
@@ -26,7 +26,7 @@ body:has(.retro-home) {
   margin: 0 auto;
   padding: 24px 16px 40px;
   color: var(--r-text);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   user-select: none;
@@ -202,7 +202,7 @@ body:has(.retro-home) {
   top: -38px;
   transform: translate(-50%) translateY(6px) scale(.92);
   background: #e7e7e7;
-  color: #262626;
+  color: #000000;
   border: 1px solid rgba(0,0,0,.06);
   border-radius: 999px;
   padding: 6px 14px;
@@ -258,19 +258,79 @@ body:has(.retro-home) {
 .bio-text + .bio-text { margin-top: 10px; }
 .bio-link {
   color: var(--r-text);
-  text-decoration: none;
-  padding-bottom: 2px;
-  background-image: radial-gradient(circle, #8c8c8c .9px, transparent 1.1px);
-  background-position: left bottom;
-  background-size: 4.5px 2px;
-  background-repeat: repeat-x;
-  transition: color .18s ease;
+  text-decoration: underline;
+  text-decoration-color: #9ca3af;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color .18s ease;
 }
 .bio-link:hover {
-  background-image: radial-gradient(circle, #2a2a2a .9px, transparent 1.1px);
+  text-decoration-color: #000000;
+}
+.more-link:hover { color: var(--r-text); }
+/* ===== 首页书架（布局同原站 mulk.cn，位于文章下方） ===== */
+.book-shelf-section { margin-top: 44px; }
+.book-shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 4px;
+}
+.book-shelf-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 400;
+  color: var(--r-subtle);
+  letter-spacing: -.01em;
+}
+.book-shelf-all {
+  font-size: 13px;
+  color: var(--r-muted);
+  text-decoration: none;
+  letter-spacing: -.01em;
+  transition: color .18s ease;
+}
+.book-shelf-all:hover { color: var(--r-text); }
+.book-dock { width: 100%; margin-top: 6px; }
+.book-dock-inner {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; height: 112px; box-sizing: border-box; padding: 10px 0 14px;
+  overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+  background: transparent; border: 0;
+}
+.book-dock-inner::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 12px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--m-line) 8%, var(--m-line) 92%, transparent);
+  pointer-events: none;
+}
+.book-dock-inner::-webkit-scrollbar { display: none; }
+.book-dock-item {
+  position: relative; z-index: 1; display: block; flex: none; width: 48px; height: 64px;
+  border-radius: 6px; overflow: hidden; background: #f0f0f0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .10), 0 4px 10px rgba(0, 0, 0, .08);
+  transform-origin: 50% 100%;
+  will-change: transform;
+  transition: box-shadow .2s ease;
+  text-decoration: none;
+}
+.book-dock-item:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .12), 0 8px 18px rgba(0, 0, 0, .14);
+}
+.book-dock-item img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.bk-badge {
+  position: absolute; left: 0; top: 0; padding: 1px 4px; font-size: 9px; letter-spacing: .5px;
+  background: rgba(255, 255, 255, .9); color: var(--m-accent); border-bottom-right-radius: 5px; pointer-events: none;
 }
 /* ===== 文章列表：仿 Products 清单样式 ===== */
 .post-list-section { margin-top: 44px; }
+.post-rows > li { transition: opacity .18s ease; }
+@media (hover: hover) {
+  .post-rows:hover > li { opacity: .36; }
+  .post-rows > li:hover { opacity: 1; }
+}
 .post-list-head {
   margin: 32px 0 14px;
   font-size: 14.5px;
@@ -300,16 +360,20 @@ body:has(.retro-home) {
   text-overflow: ellipsis;
   letter-spacing: -.01em;
 }
-.post-meta {
+ .post-meta {
   flex: none;
   margin-left: auto;
-  color: var(--r-subtle);
+  color: #9ca3af;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  transition: color .18s ease;
 }
 .post-row:hover .post-name { color: var(--r-text); }
-.post-row:hover .post-meta { color: var(--r-muted); }
+.post-row:hover .post-meta { color: #626a73; }
 .more-link {
   display: inline-flex;
   align-items: center;
@@ -324,6 +388,9 @@ body:has(.retro-home) {
 
 @media (max-width: 520px) {
   .retro-home { padding: 16px 16px 32px; }
+  .book-shelf-section { margin-top: 36px; }
+  .book-dock-inner { gap: 8px; padding: 10px 0 12px; justify-content: flex-start; height: 100px; }
+  .book-dock-inner::after { bottom: 10px; }
   .wall-outlet { left: 186px; }
   .hero-stage { height: 150px; margin-bottom: 34px; }
   .handwriting-svg { width: 112px; height: 22px; }
@@ -331,7 +398,7 @@ body:has(.retro-home) {
   .post-list-section { margin-top: 36px; }
   .post-list-head { font-size: 13.5px; }
   .post-row { font-size: 13.5px; gap: 8px; }
-  .post-meta { font-size: 12px; }
+  .post-meta { font-size: 12.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .retro-home *, .retro-home *:before, .retro-home *:after {

@@ -1,6 +1,6 @@
 .about-page{
   max-width:640px;margin:0 auto;padding:38px 24px 80px;
-  font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Roboto,sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   color:var(--m-ink);
 }
