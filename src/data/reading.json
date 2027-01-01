@@ -1,11 +1,11 @@
 {
-  "syncedAt": "2026-12-31 17:41",
+  "syncedAt": "2027-01-01 12:46",
   "books": [
     {
       "title": "纳瓦尔宝典",
       "author": "[美]埃里克·乔根森",
       "cover": "https://cdn.weread.qq.com/weread/cover/89/YueWen_44026191/t6_YueWen_44026191.jpg",
-      "progress": 52,
+      "progress": 0,
       "currentChapter": 12,
       "totalChapters": 23,
       "finished": false
@@ -14,7 +14,7 @@
       "title": "显微镜下的大明",
       "author": "马伯庸",
       "cover": "https://wfqqreader-1252317822.image.myqcloud.com/cover/813/24129813/t6_24129813.jpg",
-      "progress": 21,
+      "progress": 0,
       "currentChapter": 5,
       "totalChapters": 24,
       "finished": false
@@ -23,7 +23,7 @@
       "title": "万历十五年（经典版）",
       "author": "[美]黄仁宇",
       "cover": "https://cdn.weread.qq.com/weread/cover/44/cpPlatform_wFh3Z1Xnp72HsAox1y9nUb/t6_cpPlatform_wFh3Z1Xnp72HsAox1y9nUb.jpg",
-      "progress": 4,
+      "progress": 0,
       "currentChapter": 1,
       "totalChapters": 25,
       "finished": false
@@ -32,7 +32,7 @@
       "title": "为成果而管理",
       "author": "[美]彼得·德鲁克",
       "cover": "https://cdn.weread.qq.com/weread/cover/4/cpplatform_c5qfa22sgdxdt2ptzqt1fs/t6_cpplatform_c5qfa22sgdxdt2ptzqt1fs1708421156.jpg",
-      "progress": 23,
+      "progress": 0,
       "currentChapter": 6,
       "totalChapters": 26,
       "finished": false
@@ -50,7 +50,7 @@
       "title": "干法",
       "author": "稻盛和夫",
       "cover": "https://cdn.weread.qq.com/weread/cover/51/YueWen_649970/t6_YueWen_649970.jpg",
-      "progress": 100,
+      "progress": 0,
       "currentChapter": 56,
       "totalChapters": 56,
       "finished": true
@@ -59,7 +59,7 @@
       "title": "活法",
       "author": "稻盛和夫",
       "cover": "https://cdn.weread.qq.com/weread/cover/14/3300019014/t6_3300019014.jpg",
-      "progress": 100,
+      "progress": 0,
       "currentChapter": 83,
       "totalChapters": 83,
       "finished": true
@@ -68,7 +68,7 @@
       "title": "活着",
       "author": "余华",
       "cover": "https://cdn.weread.qq.com/weread/cover/1/yuewen_834464/t6_yuewen_8344641758521403.jpg",
-      "progress": 31,
+      "progress": 0,
       "currentChapter": 4,
       "totalChapters": 13,
       "finished": false
@@ -82,12 +82,7 @@
       "items": [
         {
           "type": "quote",
-          "text": "人生真正的履历，其实就是一生所承受痛苦的集合",
-          "chapter": "第一章 积累财富"
-        },
-        {
-          "type": "quote",
-          "text": "不停地折腾，直到撞上大运",
+          "text": "金钱不能解决所有问题，但可以解决所有和金钱有关的问题。",
           "chapter": "第一章 积累财富"
         },
         {
@@ -97,7 +92,12 @@
         },
         {
           "type": "quote",
-          "text": "金钱不能解决所有问题，但可以解决所有和金钱有关的问题。",
+          "text": "不停地折腾，直到撞上大运",
+          "chapter": "第一章 积累财富"
+        },
+        {
+          "type": "quote",
+          "text": "人生真正的履历，其实就是一生所承受痛苦的集合",
           "chapter": "第一章 积累财富"
         }
       ]
@@ -109,8 +109,8 @@
       "items": [
         {
           "type": "quote",
-          "text": "至繁归于至简",
-          "chapter": "里吉斯·麦肯纳"
+          "text": "一个伟大的工程师只有与出色的营销人员合作",
+          "chapter": "苹果诞生"
         },
         {
           "type": "quote",
@@ -119,8 +119,8 @@
         },
         {
           "type": "quote",
-          "text": "一个伟大的工程师只有与出色的营销人员合作",
-          "chapter": "苹果诞生"
+          "text": "至繁归于至简",
+          "chapter": "里吉斯·麦肯纳"
         }
       ]
     },
@@ -131,18 +131,8 @@
       "items": [
         {
           "type": "quote",
-          "text": "人生难免有失败的时候",
-          "chapter": "不要有感性的烦恼"
-        },
-        {
-          "type": "quote",
-          "text": "得意时不忘形，失意时不消沉",
-          "chapter": "苦难和成功都是考验"
-        },
-        {
-          "type": "quote",
-          "text": "企业经营，就好比连续奔跑42.195公里的马拉松比赛。我们就是至今未经训练的业余团队，而且在这样的长距离赛跑中，我们起跑已经比别人晚了一步。在这种情况下，如果我们还想参加比赛，那么，我想我们只有用百米赛的速度奔跑才行。有人认为这样硬拼，身体肯定吃不消。但是，我们起跑已迟，又没有比赛的经验，若想取胜，非这么做不可。如果做不到这一点，我们一开始就不应该参加这场比赛。",
-          "chapter": "当你竭尽全力时，神灵将会现身"
+          "text": "人工作的目的是为了提升自己的心志",
+          "chapter": "我们为什么而工作"
         },
         {
           "type": "quote",
@@ -151,8 +141,18 @@
         },
         {
           "type": "quote",
-          "text": "人工作的目的是为了提升自己的心志",
-          "chapter": "我们为什么而工作"
+          "text": "企业经营，就好比连续奔跑42.195公里的马拉松比赛。我们就是至今未经训练的业余团队，而且在这样的长距离赛跑中，我们起跑已经比别人晚了一步。在这种情况下，如果我们还想参加比赛，那么，我想我们只有用百米赛的速度奔跑才行。有人认为这样硬拼，身体肯定吃不消。但是，我们起跑已迟，又没有比赛的经验，若想取胜，非这么做不可。如果做不到这一点，我们一开始就不应该参加这场比赛。",
+          "chapter": "当你竭尽全力时，神灵将会现身"
+        },
+        {
+          "type": "quote",
+          "text": "得意时不忘形，失意时不消沉",
+          "chapter": "苦难和成功都是考验"
+        },
+        {
+          "type": "quote",
+          "text": "人生难免有失败的时候",
+          "chapter": "不要有感性的烦恼"
         }
       ]
     }
