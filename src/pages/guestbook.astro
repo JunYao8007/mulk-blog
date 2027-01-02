@@ -1,0 +1,126 @@
+---
+import DannyLayout from '../layouts/DannyLayout.astro';
+import comments from '../data/guestbook.json';
+
+type GbComment = {
+  id: string;
+  owner: boolean;
+  avatar: string;
+  name: string;
+  region?: string;
+  date?: string;
+  text: string;
+  replyTo?: string;
+  children?: GbComment[];
+};
+
+type GbRow = {
+  id: string;
+  owner: boolean;
+  avatar: string;
+  name: string;
+  region?: string;
+  date?: string;
+  text: string;
+  replyTo?: string;
+  isReply: boolean;
+};
+
+const rows: GbRow[] = [];
+const walk = (list: GbComment[], isReply: boolean) => {
+  for (const c of list) {
+    rows.push({
+      id: c.id,
+      owner: c.owner,
+      avatar: c.avatar,
+      name: c.name,
+      region: c.region,
+      date: c.date,
+      text: c.text,
+      replyTo: c.replyTo,
+      isReply,
+    });
+    if (c.children && c.children.length) walk(c.children, true);
+  }
+};
+walk(comments as GbComment[], false);
+
+const regions: string[] = [];
+for (const r of rows) {
+  if (r.region && !regions.includes(r.region)) regions.push(r.region);
+}
+
+const md = (iso?: string) => (iso ? iso.slice(5, 10) : '');
+---
+
+<DannyLayout title="留言">
+  <main class="d-page">
+    <header class="d-reveal" style="--reveal-delay:160ms">
+      <img class="d-avatar" src="/daohang.jpg" alt="Junyao" width="32" height="32" />
+    </header>
+
+    <div class="d-body d-reveal" style="--reveal-delay:360ms">
+      <p>你好，谢谢你来这里</p>
+      <p>我是Junyao</p>
+      <p>欢迎你留言</p>
+      <p>或者跟我分享你的故事：）</p>
+      <p>一般我会在24小时内回复你的留言</p>
+      <p>评论功能自2027年01月02日取消，请联系我的邮箱 📮</p>
+    </div>
+
+    <p class="d-gb-regions d-reveal" style="--reveal-delay:560ms">
+      已有来自{regions.map((r) => <span class="d-gb-region">{r}</span>)}的朋友们在这里留言
+    </p>
+
+    <button type="button" class="d-gb-more d-reveal" id="gb-more" style="--reveal-delay:760ms">
+      <svg class="d-gb-more-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg>
+      <span>{rows.length} 条评论</span>
+      <svg class="d-gb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+
+    <div class="d-gb-list d-hidden" id="gb-list">
+      {rows.map((r, i) => (
+        <div class={`d-gb${r.isReply ? ' d-gb--reply' : ''} d-reveal`} style={`--reveal-delay:${Math.min(i, 10) * 30}ms`}>
+          <img class="d-gb-avatar" src={r.avatar} alt={r.name} width="32" height="32" loading="lazy" />
+          <div class="d-gb-main">
+            <div class="d-gb-head">
+              {r.isReply && r.replyTo && <span class="d-gb-at">@{r.replyTo}</span>}
+              <span class="d-gb-name">{r.name}</span>
+              {r.owner && (
+                <svg class="d-gb-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-1.2 14.4-3.6-3.6 1.4-1.4 2.2 2.2 5.2-5.2 1.4 1.4-6.6 6.6z"/></svg>
+              )}
+              {r.region && <span class="d-gb-region">{r.region}</span>}
+              {r.date && <time class="d-gb-time">{md(r.date)}</time>}
+            </div>
+            <div class="d-gb-bubble">
+              {r.text ? r.text : (
+                <span class="d-gb-whisper">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M6 10c0 -1.146 .277 -2.245 .78 -3.219m1.792 -2.208a7 7 0 0 1 10.428 9.027a10 10 0 0 1 -.633 .762m-2.045 1.96a8 8 0 0 0 -1.322 2.278a4.5 4.5 0 0 1 -6.8 1.4"/><path d="M11.42 7.414a3 3 0 0 1 4.131 4.13"/><path d="M3 3l18 18"/></svg>
+                  这是一条悄悄话
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var btn = document.getElementById('gb-more');
+      var list = document.getElementById('gb-list');
+      if (!btn || !list) return;
+      btn.addEventListener('click', function () {
+        var open = !list.classList.toggle('d-hidden');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open) {
+          var rect = btn.getBoundingClientRect();
+          if (rect.top < 0 || rect.top > window.innerHeight) {
+            btn.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          }
+        }
+      });
+    })();
+  </script>
+</DannyLayout>

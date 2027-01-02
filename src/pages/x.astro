@@ -1,81 +1,72 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import DannyLayout from '../layouts/DannyLayout.astro';
 import { moments } from '../data/moments';
 
-const cnDate = (iso: string) => {
-  const s = new Date(new Date(iso).getTime() + 8 * 3600 * 1000).toISOString();
-  return `${s.slice(0, 4)}年${Number(s.slice(5, 7))}月${Number(s.slice(8, 10))}日`;
-};
-const cnDateTime = (iso: string) => {
-  const s = new Date(new Date(iso).getTime() + 8 * 3600 * 1000).toISOString();
-  return s.slice(0, 16);
-};
-const photosCols = (n: number) => (n <= 1 ? 1 : n === 2 ? 2 : 3);
 const PER_PAGE = 10;
 ---
 
-<BaseLayout title="动态" pageCss={['/theme/css/pages/x.css?v=20261231f']}>
-  <main class="notes-wrap">
-    <div class="notes-content"></div>
-
-    <div id="comments" class="pb-20">
-      <ol class="comment-list">
-        {
-          moments.map((item, i) => {
-            const id = item.id;
-            const cols = photosCols(item.images.length);
-            return (
-              <li id={`comment-${id}`} class={`c-item${i >= PER_PAGE ? ' x-item-hidden' : ''}`}>
-                <div class="c-main">
-                  <div class="c-avatar-wrap">
-                    <img
-                      class="c-avatar"
-                      src="https://q1.qlogo.cn/g?b=qq&nk=88635013&s=100"
-                      alt=""
-                      width="32"
-                      height="32"
-                      loading="lazy"
-                      title={cnDate(item.date)}
-                    />
-                    <span class="c-verified" title="博主">
-                      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-                        <path d="M12 1.6l2.7 2.3 3.4-.7.7 3.4 3 1.8-1.6 3.1 1.6 3.1-3 1.8-.7 3.4-3.4-.7L12 22.4l-2.7-2.3-3.4.7-.7-3.4-3-1.8L3.8 12.5 2.2 9.4l3-1.8.7-3.4 3.4.7z" fill="#3b82f6" stroke="#fff" stroke-width="1.6" />
-                        <path d="M8.3 12.1l2.5 2.5 4.9-5.1" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                    </span>
-                  </div>
-                  <div class="c-body">
-                    <div class="c-head">
-                      <span class="c-name">Junyao</span>
-                      <time class="c-time" datetime={cnDateTime(item.date)}>{cnDate(item.date)}</time>
-                    </div>
-                    <div class="c-content">
-                      {item.text.split('\n').map((line) => <p>{line}</p>)}
-                      {item.images.length > 0 && (
-                        <div class={`note-photos cols-${cols}`}>
-                          {item.images.map((src) => <img src={src} alt="" />)}
-                        </div>
-                      )}
-                    </div>
-                  </div>
+<DannyLayout title="动态">
+  <main class="d-page">
+    <div id="x-list">
+      {moments.map((item, i) => (
+        <article class="d-bubble d-reveal" style={`--reveal-delay:${160 + Math.min(i, 8) * 40}ms`} data-moment-item>
+          <img class="d-bubble-avatar" src="/daohang.jpg" alt="Junyao" width="32" height="32" />
+          <div class="d-bubble-main">
+            <div class="d-bubble-head">
+              <span class="d-bubble-name">Junyao</span>
+              <svg class="d-bubble-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-1.2 14.4-3.6-3.6 1.4-1.4 2.2 2.2 5.2-5.2 1.4 1.4-6.6 6.6z"/></svg>
+              <time class="d-bubble-time" datetime={item.date}>{item.date.slice(5, 10)}</time>
+            </div>
+            <div class="d-bubble-card">
+              <div class="d-bubble-body">
+                {item.text.split('\n').map((line) => <p>{line}</p>)}
+              </div>
+              {item.images.length > 0 && (
+                <div class={`d-bubble-photos${item.images.length === 1 ? ' d-bubble-photos--single' : ''}`}>
+                  {item.images.map((src) => <img src={src} alt="" loading="lazy" />)}
                 </div>
-              </li>
-            );
-          })
-        }
-      </ol>
-      {moments.length > PER_PAGE && (
-        <div class="more-wrap" data-x-more-wrap>
-          <button type="button" class="more-btn" data-x-more-btn data-x-more-step={PER_PAGE}>显示更多</button>
-        </div>
-      )}
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
     </div>
+    {moments.length > PER_PAGE && (
+      <button type="button" class="d-more d-more--center" id="x-more" data-step={PER_PAGE}>显示更多</button>
+    )}
   </main>
 
-  <div class="note-lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
-    <button type="button" class="note-lightbox-close" aria-label="关闭">×</button>
+  <div class="d-lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+    <button type="button" class="d-lightbox-close" aria-label="关闭">×</button>
     <img alt="" />
   </div>
 
-  <script is:inline src="/theme/js/x-page.js?v=20261231a"></script>
-</BaseLayout>
+  <script is:inline>
+    (function () {
+      var btn = document.getElementById('x-more');
+      var items = Array.prototype.slice.call(document.querySelectorAll('[data-moment-item]'));
+      var step = parseInt((btn && btn.dataset.step) || '10', 10);
+      var shown = step;
+      function apply() {
+        items.forEach(function (el, i) { el.classList.toggle('d-hidden', i >= shown); });
+        if (btn) btn.classList.toggle('d-hidden', shown >= items.length);
+      }
+      if (btn) btn.addEventListener('click', function () { shown = Math.min(shown + step, items.length); apply(); });
+      apply();
+      var box = document.querySelector('.d-lightbox');
+      var img = box && box.querySelector('img');
+      var close = box && box.querySelector('.d-lightbox-close');
+      if (!box) return;
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest('.d-bubble-photos img');
+        if (!t || !img) return;
+        img.src = t.src;
+        box.classList.add('is-open');
+      });
+      function hide() { box.classList.remove('is-open'); if (img) img.src = ''; }
+      if (close) close.addEventListener('click', hide);
+      box.addEventListener('click', function (e) { if (e.target === box) hide(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    })();
+  </script>
+</DannyLayout>

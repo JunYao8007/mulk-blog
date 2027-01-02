@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import DannyLayout from '../layouts/DannyLayout.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -13,34 +13,22 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 
-const cnDateTime = (d: Date) => {
-  const s = new Date(d.getTime() + 8 * 3600 * 1000).toISOString();
-  return `${s.slice(0, 10)} ${s.slice(11, 16)}`;
-};
+const cnDate = (d: Date) => new Date(d.getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 const isoDate = new Date(entry.data.date.getTime() + 8 * 3600 * 1000).toISOString();
 ---
 
-<BaseLayout
-  title={entry.data.title}
-  isArticle={true}
-  pageCss={[
-    '/theme/assets/markdown/github-markdown-light.css?v=20261127b',
-    '/theme/css/post.css?v=20261231g',
-  ]}
->
-  <div id="pjax-main" class="pt-10 px-5 mx-auto max-w-screen-sm pb-4">
-    <h1 class="text-black dark:text-zinc-100 text-2xl text-left animate-fade-in-up mb-3">{entry.data.title}</h1>
+<DannyLayout title={entry.data.title} pageCss={['/theme/css/danny-post.css?v=20270102g']}>
+  <main class="d-page d-post">
+    <header class="d-reveal" style="--reveal-delay:160ms">
+      <img class="d-avatar" src="/daohang.jpg" alt="Junyao" width="32" height="32" />
+    </header>
 
-    <div class="pb-6 text-left animate-fade-in-up">
-      <p class="text-sm text-left post-meta-line">
-        撰于 <time class="mr-2" datetime={isoDate} itemprop="datePublished">{cnDateTime(entry.data.date).slice(0, 10)}</time>
-      </p>
-    </div>
-
-    <div class="mb-8 pt-10" itemscope itemtype="http://schema.org/BlogPosting">
-      <article class="markdown-body animate-fade-in-up" itemprop="articleBody" id="markdown-content">
+    <article class="d-prose d-reveal" style="--reveal-delay:460ms" itemscope itemtype="http://schema.org/BlogPosting">
+      <h1 class="d-post-title" itemprop="headline">{entry.data.title}</h1>
+      <p class="d-meta d-post-date"><time datetime={isoDate} itemprop="datePublished">{cnDate(entry.data.date)}</time></p>
+      <div class="d-prose-body" itemprop="articleBody">
         <Content />
-      </article>
-    </div>
-  </div>
-</BaseLayout>
+      </div>
+    </article>
+  </main>
+</DannyLayout>

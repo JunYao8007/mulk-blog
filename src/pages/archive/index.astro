@@ -1,108 +1,79 @@
 ---
 import { getCollection } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import RecentPosts from '../../components/RecentPosts.astro';
+import DannyLayout from '../../layouts/DannyLayout.astro';
+import { POSTS_PER_PAGE } from '../../consts';
 
 const posts = (await getCollection('posts'))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const bj = (d: Date) => new Date(d.getTime() + 8 * 3600 * 1000);
+const cnMD = (d: Date) => bj(d).toISOString().slice(5, 10);
+const yearOf = (d: Date) => String(bj(d).getUTCFullYear());
 
-// 东八区日期字符串 YYYY-MM-DD
-const cnDate = (d: Date) => new Date(d.getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
-const cnMonthDay = (d: Date) => {
-  const s = cnDate(d);
-  return `${Number(s.slice(5, 7))}月${Number(s.slice(8, 10))}日`;
-};
-
-const heatCounts = new Map<string, number>();
-const oneYearAgo = Date.now() - 365 * 86400 * 1000;
-for (const p of posts) {
-  if (p.data.date.getTime() < oneYearAgo) continue;
-  const key = cnDate(p.data.date);
-  heatCounts.set(key, (heatCounts.get(key) || 0) + 1);
-}
-const heatTotal = [...heatCounts.values()].reduce((a, b) => a + b, 0);
-const heatLvl = (n: number) => (n <= 0 ? 0 : n === 1 ? 1 : n <= 3 ? 2 : n <= 6 ? 3 : 4);
-
-// 对齐周一，53 周 × 7 天
-const today = new Date();
-const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
-let start = todayMid - 364 * 86400 * 1000;
-const startDow = new Date(start).getDay(); // 0=周日
-start -= ((startDow + 6) % 7) * 86400 * 1000;
-const columns: { ts: number; key: string; level: number; tip: string }[][] = [];
-for (let w = 0; w < 53; w++) {
-  const colStart = start + w * 7 * 86400 * 1000;
-  if (colStart > todayMid) break;
-  const col = [];
-  for (let d = 0; d < 7; d++) {
-    const ts = colStart + d * 86400 * 1000;
-    if (ts > todayMid) {
-      col.push({ ts, key: '', level: 0, tip: '' });
-      continue;
-    }
-    const key = cnDate(new Date(ts));
-    const n = heatCounts.get(key) || 0;
-    col.push({ ts, key, level: heatLvl(n), tip: `${cnMonthDay(new Date(ts))}：发布 ${n} 篇` });
+const groups: { year: string; items: { post: (typeof posts)[number]; index: number }[] }[] = [];
+let idx = 0;
+for (const post of posts) {
+  const y = yearOf(post.data.date);
+  let g = groups.find((x) => x.year === y);
+  if (!g) {
+    g = { year: y, items: [] };
+    groups.push(g);
   }
-  columns.push(col);
+  g.items.push({ post, index: idx++ });
 }
 ---
 
-<BaseLayout title="文章" pageCss={['/theme/css/index.css', '/theme/css/pages/blog.css?v=20261231h']}>
-  <main id="pjax-main" class="pt-10 px-4 mx-auto max-w-screen-sm">
-    {
-      heatTotal > 0 && (
-        <div class="heat-map">
-          <div class="blog-sec-head">
-            <h2 class="sec-title">文章热力图</h2>
-            <span class="sec-line"></span>
-            <span class="sec-meta">近一年发布 {heatTotal} 篇</span>
-          </div>
-          <div class="heat-grid">
-            {columns.map((col) => (
-              <div class="heat-col">
-                {col.map((cell) => (
-                  <span class={`heat-cell l${cell.level}`} data-tip={cell.tip || undefined} />
-                ))}
-              </div>
-            ))}
-          </div>
-          <div class="heat-foot">
-            少
-            <i style="background:#ebedf0" />
-            <i style="background:#9be9a8" />
-            <i style="background:#40c463" />
-            <i style="background:#30a14e" />
-            <i style="background:#216e39" />
-            多
-          </div>
-        </div>
-      )
-    }
-    <div class="heat-tip" id="heat-tip"></div>
+<DannyLayout title="文章">
+  <main class="d-page">
+    <header class="d-reveal" style="--reveal-delay:160ms">
+      <img class="d-avatar" src="/daohang.jpg" alt="Junyao" width="32" height="32" />
+    </header>
 
-    <RecentPosts page={1} />
+    {groups.map((g, gi) => (
+      <section class="d-arc-group" data-arc-group>
+        <h2 class="d-arc-year d-reveal" style={`--reveal-delay:${300 + gi * 80}ms`}>{g.year}</h2>
+        <div class="d-arc-rows">
+          {g.items.map(({ post, index }) => (
+            <div class="d-arc-row d-reveal" style={`--reveal-delay:${380 + Math.min(index, 8) * 40}ms`} data-post-item data-arc-index={index}>
+              <span class="d-arc-date">{cnMD(post.data.date)}</span>
+              <a class="d-post-link" href={`/${post.data.cid}.html`}>
+                <p class="d-post-title">{post.data.title}</p>
+                <span class="d-badge-slot"></span>
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    {posts.length > POSTS_PER_PAGE && (
+      <button type="button" class="d-more d-more--center" id="archive-more" data-step={POSTS_PER_PAGE}>显示更多</button>
+    )}
   </main>
 
   <script is:inline>
     (function () {
-      var tip = document.getElementById('heat-tip');
-      if (!tip) return;
-      document.querySelectorAll('.heat-cell[data-tip]').forEach(function (cell) {
-        cell.addEventListener('mouseenter', function (e) {
-          tip.textContent = cell.getAttribute('data-tip');
-          tip.style.left = e.clientX + 'px';
-          tip.style.top = (e.clientY - 10) + 'px';
-          tip.classList.add('show');
+      var btn = document.getElementById('archive-more');
+      var rows = Array.prototype.slice.call(document.querySelectorAll('[data-arc-index]'));
+      var groups = Array.prototype.slice.call(document.querySelectorAll('[data-arc-group]'));
+      var step = parseInt((btn && btn.dataset.step) || '10', 10);
+      var shown = step;
+      function apply() {
+        rows.forEach(function (el) {
+          el.classList.toggle('d-hidden', parseInt(el.dataset.arcIndex, 10) >= shown);
         });
-        cell.addEventListener('mousemove', function (e) {
-          tip.style.left = e.clientX + 'px';
-          tip.style.top = (e.clientY - 10) + 'px';
+        groups.forEach(function (g) {
+          var visible = Array.prototype.slice.call(g.querySelectorAll('[data-arc-index]')).some(function (el) {
+            return !el.classList.contains('d-hidden');
+          });
+          g.classList.toggle('d-hidden', !visible);
         });
-        cell.addEventListener('mouseleave', function () {
-          tip.classList.remove('show');
-        });
+        if (btn) btn.classList.toggle('d-hidden', shown >= rows.length);
+      }
+      if (btn) btn.addEventListener('click', function () {
+        shown = Math.min(shown + step, rows.length);
+        apply();
       });
+      apply();
     })();
   </script>
-</BaseLayout>
+</DannyLayout>

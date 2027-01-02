@@ -1,0 +1,123 @@
+---
+import DannyLayout from '../layouts/DannyLayout.astro';
+import { getCollection } from 'astro:content';
+import { moments } from '../data/moments';
+import { reading, readingPercent } from '../data/reading';
+import { POSTS_PER_PAGE, SITE } from '../consts';
+
+const posts = (await getCollection('posts'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const bj = (d: Date) => new Date(d.getTime() + 8 * 3600 * 1000).toISOString();
+const cnMD = (d: Date) => bj(d).slice(5, 10);
+
+const latestMoments = moments.slice(0, 4);
+const year = new Date().getFullYear();
+---
+
+<DannyLayout title="主页">
+  <main class="d-page">
+    <header class="d-reveal" style="--reveal-delay:160ms">
+      <img class="d-avatar" src="/daohang.jpg" alt="Junyao" width="32" height="32" />
+    </header>
+
+    <div class="d-body">
+      <p class="d-reveal" style="--reveal-delay:360ms">Hey, I'm Junyao.</p>
+      <p class="d-reveal" style="--reveal-delay:460ms">A cost engineer living in Qingdao. I spend my days with drawings, contracts and numbers, and I like making complicated things make sense.</p>
+      <p class="d-reveal" style="--reveal-delay:560ms">Minimalist at heart — into road cycling, longboarding, 🗿 and <a href="/map.html">museums</a>. Currently learning how to be a good dad.</p>
+      <p class="d-reveal" style="--reveal-delay:660ms">A place for scattered notes on life, work and ideas. Write whatever comes to mind. Feel free to <a href="mailto:88635013@qq.com">drop me an email</a> anytime.</p>
+    </div>
+
+    <section class="d-sec">
+      <h2 class="d-sec-title d-reveal" style="--reveal-delay:760ms"><span class="d-sec-num">NOTES</span></h2>
+      <div class="d-posts" id="profile-posts">
+        {posts.map((post, i) => (
+          <div class="d-post-row d-reveal" style={`--reveal-delay:${860 + Math.min(i, 8) * 40}ms`} data-post-item>
+            <a class="d-post-link" href={`/${post.data.cid}.html`}>
+              <p class="d-post-title">{post.data.title}</p>
+              <span class="d-badge-slot"></span>
+            </a>
+            <span class="d-divider" aria-hidden="true"></span>
+            <span class="d-post-date">{cnMD(post.data.date)}</span>
+          </div>
+        ))}
+      </div>
+      <button type="button" class="d-more d-more--center" id="profile-more" data-per-page={POSTS_PER_PAGE}>查看更多</button>
+    </section>
+
+    <section class="d-sec">
+      <h2 class="d-sec-title d-reveal" style="--reveal-delay:1100ms"><span class="d-sec-num">MOMENTS</span></h2>
+      <div class="d-moments-simple" id="profile-moments">
+        {latestMoments.map((m, i) => (
+          <a class="d-m-simple d-reveal" style={`--reveal-delay:${1200 + i * 45}ms`} href="/x.html">
+            <p class="d-m-simple-kind">Junyao</p>
+            <p class="d-m-simple-text">{m.text}</p>
+            {m.images.length > 0 && (
+              <div class={`d-m-simple-photos${m.images.length === 1 ? ' d-m-simple-photos--single' : ''}`}>
+                {m.images.map((src) => <img src={src} alt="" loading="lazy" />)}
+              </div>
+            )}
+          </a>
+        ))}
+      </div>
+      <a class="d-more d-more--center" href="/x.html">显示更多</a>
+    </section>
+
+    <section class="d-sec">
+      <h2 class="d-sec-title d-reveal" style="--reveal-delay:1400ms"><span class="d-sec-num">BOOKS</span></h2>
+      <div class="d-book-dock">
+        {reading.books.map((b, i) => (
+          <a class="d-book-dock-item d-reveal" style={`--reveal-delay:${1500 + i * 30}ms`} href="/read.html" title={`${b.title} · ${b.author} · ${readingPercent(b)}%`}>
+            <img src={`/theme/reading/book-${i + 1}.jpg`} alt={b.title} width="48" height="64" loading="lazy" />
+            <span class="bk-badge">{b.finished || b.progress >= 100 ? '已读完' : `${b.progress}%`}</span>
+            <span class="d-book-dock-bar"><i style={`width:${readingPercent(b)}%`}></i></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <footer class="d-footer d-reveal" style="--reveal-delay:1700ms">
+      <span>© {year} Junyao</span>
+      <a href={SITE.icpUrl} target="_blank" rel="noopener noreferrer">{SITE.icp}</a>
+    </footer>
+  </main>
+
+  <div class="d-lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+    <button type="button" class="d-lightbox-close" aria-label="关闭">×</button>
+    <img alt="" />
+  </div>
+
+  <script is:inline>
+    (function () {
+      var btn = document.getElementById('profile-more');
+      var items = Array.prototype.slice.call(document.querySelectorAll('#profile-posts [data-post-item]'));
+      var per = parseInt((btn && btn.dataset.perPage) || '10', 10);
+      var shown = Math.min(per, items.length);
+      function apply() {
+        items.forEach(function (el, i) { el.classList.toggle('d-hidden', i >= shown); });
+        if (btn) btn.classList.toggle('d-hidden', shown >= items.length);
+      }
+      if (btn) btn.addEventListener('click', function () {
+        shown = Math.min(shown + per, items.length);
+        apply();
+      });
+      apply();
+
+      var box = document.querySelector('.d-lightbox');
+      var img = box && box.querySelector('img');
+      var close = box && box.querySelector('.d-lightbox-close');
+      if (!box) return;
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest('.d-m-simple-photos img');
+        if (!t || !img) return;
+        e.preventDefault();
+        e.stopPropagation();
+        img.src = t.src;
+        box.classList.add('is-open');
+      });
+      function hide() { box.classList.remove('is-open'); if (img) img.src = ''; }
+      if (close) close.addEventListener('click', hide);
+      box.addEventListener('click', function (e) { if (e.target === box) hide(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    })();
+  </script>
+</DannyLayout>

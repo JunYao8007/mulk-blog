@@ -1,36 +1,58 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import DannyLayout from '../layouts/DannyLayout.astro';
 ---
 
-<BaseLayout title="关于" pageCss={['/theme/css/pages/about.css?v=20261231d']}>
-  <main class="about-page">
-    <h1 class="about-title"><span class="j">J</span>unyao.<br />把日子过简单一点，把喜欢的事情写下来.</h1>
+<DannyLayout title="关于">
+  <main class="d-page">
+    <header class="d-reveal" style="--reveal-delay:160ms">
+      <img class="d-avatar" src="/daohang.jpg" alt="Junyao" width="32" height="32" />
+    </header>
 
-    <div class="about-meta">
-      <div class="about-meta-row"><b>现居</b><span>山东青岛</span></div>
-      <div class="about-meta-row"><b>职业</b><span>造价工程师</span></div>
-      <div class="about-meta-row"><b>院校</b><span>青岛理工大学</span></div>
-    </div>
+    <h1 class="d-about-title d-reveal" style="--reveal-delay:360ms"><span class="d-about-j">J</span>unyao.<br />把日子过简单一点，把喜欢的事情写下来.</h1>
 
-    <section class="about-section">
-      <div class="about-sec-head"><span class="about-sec-num">01 / LIFE</span><h2>生活上</h2></div>
-      <div class="about-prose">
-        <p>热爱极简主义，喜欢把东西收拾干净，也喜欢把复杂的事情弄明白<br />喜欢探索 公路车 长板 🗿 逛博物馆<br />正在学着怎么做一个好爸爸<br />澈澈出现以后，生活变得更吵更满，但也更具体了</p>
+    <section class="d-sec">
+      <h2 class="d-sec-title d-reveal" style="--reveal-delay:560ms"><span class="d-sec-num">ABOUT</span></h2>
+      <div class="d-list d-list--wide">
+        <div class="d-row d-reveal" style="--reveal-delay:660ms"><span class="d-label">现居</span><span class="d-divider" aria-hidden="true"></span><span class="d-label">山东青岛</span></div>
+        <div class="d-row d-reveal" style="--reveal-delay:700ms"><span class="d-label">职业</span><span class="d-divider" aria-hidden="true"></span><span class="d-label">造价工程师</span></div>
+        <div class="d-row d-reveal" style="--reveal-delay:740ms"><span class="d-label">院校</span><span class="d-divider" aria-hidden="true"></span><span class="d-label">青岛理工大学</span></div>
       </div>
     </section>
 
-    <section class="about-section">
-      <div class="about-sec-head"><span class="about-sec-num">02 / WORK</span><h2>工作上</h2></div>
-      <div class="about-prose">
-        <p>正在创业中<br />经营着工程造价工作室 &amp; 教培工作室<br />日常工作大多和数字 图纸 合同 沟通打交道<br />我希望自己做的事，最终都能落到真实的问题上：<span class="about-underline">先弄清楚问题，再把复杂的事情说明白</span></p>
+    <section class="d-sec">
+      <h2 class="d-sec-title d-reveal" style="--reveal-delay:840ms"><span class="d-sec-num">LIFE</span></h2>
+      <div class="d-body d-reveal" style="--reveal-delay:940ms">
+        <p>热爱极简主义，喜欢把东西收拾干净，也喜欢把复杂的事情弄明白</p>
+        <p>喜欢探索 公路车 长板 🗿 <a href="/map.html">逛博物馆</a></p>
+        <p>正在学着怎么做一个好爸爸</p>
+        <p>澈澈出现以后，生活变得更吵更满，但也更具体了</p>
       </div>
     </section>
 
-    <section class="about-section">
-      <div class="about-sec-head"><span class="about-sec-num">03 / BLOG</span><h2>关于这个博客</h2></div>
-      <div class="about-prose">
-        <p>主题是我一点点改出来的<br />想写什么就写什么，尽量每周更新一次<br />如果只是想随便逛逛，从任何一个页面开始都可以</p>
+    <section class="d-sec">
+      <h2 class="d-sec-title d-reveal" style="--reveal-delay:1040ms"><span class="d-sec-num">WORK</span></h2>
+      <div class="d-body d-reveal" style="--reveal-delay:1140ms">
+        <p>正在创业中</p>
+        <p>经营着工程造价工作室 &amp; 教培工作室</p>
+        <p>日常工作大多和数字 图纸 合同 沟通打交道</p>
+        <p>我希望自己做的事，最终都能落到真实的问题上</p>
+        <p>先弄清楚问题，再把复杂的事情说明白</p>
+      </div>
+    </section>
+
+    <section class="d-sec">
+      <h2 class="d-sec-title d-reveal" style="--reveal-delay:1240ms"><span class="d-sec-num">BLOG</span></h2>
+      <div class="d-body d-reveal" style="--reveal-delay:1340ms">
+        <p>主题是我一点点改出来的</p>
+        <p>想写什么就写什么，尽量每周更新一次</p>
+        <p>如果只是想随便逛逛，从任何一个页面开始都可以</p>
+      </div>
+    </section>
+
+    <section class="d-sec">
+      <div class="d-body d-reveal" style="--reveal-delay:1440ms">
+        <p><a href={`mailto:88635013@qq.com`}>Say hello.</a></p>
       </div>
     </section>
   </main>
-</BaseLayout>
+</DannyLayout>

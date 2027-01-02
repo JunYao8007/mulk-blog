@@ -1,21 +1,14 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import DannyLayout from '../layouts/DannyLayout.astro';
 import footprints from '../data/footprints.json';
 
-const firstYear = footprints[0].year;
-const lastYear = footprints[footprints.length - 1].year;
 const latest = footprints[footprints.length - 1];
 const latestDate = `${latest.year}.${String(latest.month).padStart(2, '0')}`;
 const json = JSON.stringify(footprints).replace(/</g, '\\u003c').replace(/&/g, '\\u0026');
 ---
 
-<BaseLayout title="地图" pageCss={['/theme/css/pages/map.css']}>
+<DannyLayout title="地图" pageCss={['/theme/css/pages/map.css?v=20270102b']}>
   <div class="fp-page">
-    <div class="fp-top">
-      <span>TRAVEL FOOTPRINT</span>
-      <span>{firstYear} — {lastYear}</span>
-    </div>
-
     <header class="fp-head">
       <h1 class="fp-title">我去过的地方<span class="fp-accent">.</span></h1>
     </header>
@@ -44,4 +37,4 @@ const json = JSON.stringify(footprints).replace(/</g, '\\u003c').replace(/&/g, '
 
   <script type="application/json" id="fp-data" set:html={json} />
   <script is:inline src="/theme/assets/footprint/globe.js?v=20261224b" defer></script>
-</BaseLayout>
+</DannyLayout>

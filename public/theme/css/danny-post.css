@@ -1,0 +1,72 @@
+/* 文章正文 · Danny 风格 */
+.d-post { padding-top: 128px; }
+.d-post .d-prose { margin-top: 45px; }
+.d-post-title {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  color: var(--foreground);
+}
+.d-post-date { margin: 0 0 36px; }
+.d-prose-body {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.d-prose-body > *:first-child { margin-top: 0; }
+.d-prose-body p { margin: 0 0 1.2em; }
+.d-prose-body h1, .d-prose-body h2, .d-prose-body h3 {
+  color: var(--foreground);
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 1.8em 0 .7em;
+}
+.d-prose-body h1 { font-size: 16px; }
+.d-prose-body h2 { font-size: 15px; }
+.d-prose-body h3 { font-size: 13px; }
+.d-prose-body a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--subtle);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color .2s ease;
+}
+@media (hover: hover) {
+  .d-prose-body a:hover { text-decoration-color: var(--muted); }
+}
+.d-prose-body strong { font-weight: 600; color: var(--foreground); }
+.d-prose-body blockquote {
+  border-left: 2px solid var(--border);
+  color: var(--muted);
+  margin: 1.5em 0;
+  padding-left: 1.25em;
+  font-style: italic;
+}
+.d-prose-body code {
+  background: var(--border);
+  border-radius: 3px;
+  padding: .15em .35em;
+  font-family: 'Geist Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif;
+  font-size: .9em;
+}
+.d-prose-body pre {
+  background: var(--foreground);
+  color: var(--background);
+  border-radius: 6px;
+  margin: 1.5em 0;
+  padding: 1.25em;
+  font-size: .875rem;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+.d-prose-body pre code { background: none; padding: 0; color: inherit; }
+.d-prose-body hr { border: none; border-top: 1px solid var(--border); margin: 2.5em 0; }
+.d-prose-body ul, .d-prose-body ol { margin: 0 0 1.2em; padding-left: 1.4em; }
+.d-prose-body li { margin-bottom: .45em; }
+.d-prose-body img { border-radius: 4px; margin: 1.5em 0; }
+.d-prose-body table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 1.5em 0; }
+.d-prose-body td, .d-prose-body th { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }

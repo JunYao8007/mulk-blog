@@ -1,0 +1,113 @@
+---
+import { SITE } from '../consts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  pageCss?: string[];
+}
+
+const {
+  title = '',
+  description = SITE.description,
+  pageCss = [],
+} = Astro.props;
+
+const fullTitle = title ? `${title} - ${SITE.title}` : SITE.title;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="renderer" content="webkit" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{fullTitle}</title>
+    <link rel="icon" href="/theme/favicon.ico" />
+    <link rel="preload" href="/theme/fonts/GeistVF.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/theme/css/danny.css?v=20270103b" />
+    {pageCss.map((href) => <link rel="stylesheet" href={href} />)}
+  </head>
+
+  <body>
+    <slot />
+
+    <div id="menu" data-state="active" data-panel-entry="main">
+      <div id="menu-scrim" aria-hidden="true"></div>
+      <div id="menu-shell">
+        <div id="menu-tooltip" data-open="false" aria-hidden="true"></div>
+        <div id="menu-bar-layer" aria-label="Site navigation">
+          <a href="/" aria-label="Home" data-nav-href="/" data-tooltip="Home">
+            <svg class="icon-default" viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M9.5 16.5V20H7C5.343 20 4 18.657 4 17V10.538C4 9.573 4.465 8.666 5.249 8.102L10.249 4.508C11.295 3.757 12.705 3.757 13.751 4.508L18.751 8.102C19.535 8.666 20 9.573 20 10.538V17C20 18.657 18.657 20 17 20H14.5V16.5C14.5 15.119 13.381 14 12 14C10.619 14 9.5 15.119 9.5 16.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <svg class="icon-active" viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M14.3345 3.69652C12.9396 2.69394 11.0604 2.69393 9.66546 3.69652L4.66546 7.29027C3.61987 8.04178 3 9.25069 3 10.5383V17.0001C3 19.2092 4.79086 21.0001 7 21.0001H8.5C9.05228 21.0001 9.5 20.5524 9.5 20.0001V16.5001C9.5 15.1194 10.6193 14.0001 12 14.0001C13.3807 14.0001 14.5 15.1194 14.5 16.5001V20.0001C14.5 20.5524 14.9477 21.0001 15.5 21.0001H17C19.2091 21.0001 21 19.2092 21 17.0001V10.5383C21 9.25069 20.3801 8.04178 19.3345 7.29027L14.3345 3.69652Z" fill="currentColor"/></svg>
+          </a>
+          <a href="/blog.html" aria-label="Blog" data-nav-href="/blog.html" data-tooltip="Blog">
+            <svg class="icon-default" viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M9 6C8.448 6 8 6.448 8 7C8 7.552 8.448 8 9 8V6ZM15 8C15.552 8 16 7.552 16 7C16 6.448 15.552 6 15 6V8ZM9 10C8.448 10 8 10.448 8 11C8 11.552 8.448 12 9 12V10ZM12 12C12.552 12 13 11.552 13 11C13 10.448 12.552 10 12 10V12ZM7 4H16V2H7V4ZM18 6V18H20V6H18ZM16 20H7V22H16V20ZM6 19V5H4V19H6ZM7 20C6.448 20 6 19.552 6 19H4C4 20.657 5.343 22 7 22V20ZM18 18C18 19.105 17.105 20 16 20V22C18.209 22 20 20.209 20 18H18ZM16 4C17.105 4 18 4.895 18 6H20C20 3.791 18.209 2 16 2V4ZM7 2C5.343 2 4 3.343 4 5H6C6 4.448 6.448 4 7 4V2ZM18 12V14H20V12H18ZM16 16H7V18H16V16ZM7 22H10V20H7V22ZM7 16C5.343 16 4 17.343 4 19H6C6 18.448 6.448 18 7 18V16ZM18 14C18 15.105 17.105 16 16 16V18C18.209 18 20 16.209 20 14H18ZM9 8H15V6H9V8ZM9 12H12V10H9V12Z" fill="currentColor"/></svg>
+            <svg class="icon-active" viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 2C5.34315 2 4 3.34315 4 5V19C4 20.6569 5.34315 22 7 22H16C18.2091 22 20 20.2091 20 18V6C20 3.79086 18.2091 2 16 2H7ZM6 19C6 19.5523 6.44772 20 7 20H16C17.1046 20 18 19.1046 18 18V17.4649C17.4117 17.8052 16.7286 18 16 18H7C6.44772 18 6 18.4477 6 19ZM9 6C8.44772 6 8 6.44772 8 7C8 7.55228 8.44772 8 9 8H15C15.5523 8 16 7.55228 16 7C16 6.44772 15.5523 6 15 6H9ZM8 11C8 10.4477 8.44772 10 9 10H12C12.5523 10 13 10.4477 13 11C13 11.5523 12.5523 12 12 12H9C8.44772 12 8 11.5523 8 11Z" fill="currentColor"/></svg>
+          </a>
+          <a href="/about.html" aria-label="About" data-nav-href="/about.html" data-tooltip="About">
+            <svg class="icon-default" viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M7 4H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 7.5H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.869 11H5.131C3.809 11 2.85 12.261 3.204 13.535L4.39 17.803C4.75 19.101 5.933 20 7.28 20H16.72C18.067 20 19.25 19.101 19.61 17.803L20.796 13.535C21.15 12.261 20.191 11 18.869 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="icon-active" viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M18.868 10C20.8517 10.0003 22.2886 11.8914 21.7577 13.8027L20.5731 18.0703C20.0922 19.8016 18.5154 20.9999 16.7186 21H7.27917C5.48235 21 3.9056 19.8016 3.42468 18.0703L2.24011 13.8027C1.7092 11.8913 3.14603 10.0003 5.12976 10H18.868Z" fill="currentColor"/><path d="M18.9989 6.5C19.5511 6.50007 19.9989 6.94776 19.9989 7.5C19.9989 8.05224 19.5511 8.49993 18.9989 8.5H4.9989C4.44661 8.5 3.9989 8.05228 3.9989 7.5C3.9989 6.94772 4.44661 6.5 4.9989 6.5H18.9989Z" fill="currentColor"/><path d="M16.9989 3C17.5511 3.00007 17.9989 3.44776 17.9989 4C17.9989 4.55224 17.5511 4.99993 16.9989 5H6.9989C6.44661 5 5.9989 4.55228 5.9989 4C5.9989 3.44772 6.44661 3 6.9989 3H16.9989Z" fill="currentColor"/></svg>
+          </a>
+          <a href="/friend.html" aria-label="Friends" data-nav-href="/friend.html" data-tooltip="Friends">
+            <svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M16.737 19.654C15.361 20.507 13.738 21 12 21C7.029 21 3 16.971 3 12C3 7.029 7.029 3 12 3C16.971 3 21 7.029 21 12C21 13.926 20.043 15.915 17.81 15.713C15.973 15.546 14.651 13.874 14.912 12.048L15.427 8.5M14.858 12.467C14.559 14.596 12.807 16.109 10.944 15.848C9.082 15.586 7.814 13.648 8.114 11.52C8.413 9.391 10.165 7.878 12.027 8.14C13.89 8.401 15.157 10.339 14.858 12.467Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </a>
+          <button id="menu-expand" type="button" aria-label="More" aria-expanded="false" data-tooltip="More">
+            <svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M8.464 16.95L10.586 19.071C11.367 19.852 12.633 19.852 13.414 19.071L15.536 16.95" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.464 7.05L10.586 4.929C11.367 4.148 12.633 4.148 13.414 4.929L15.536 7.05" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div id="menu-panel-layer" aria-hidden="true">
+          <div class="menu-views">
+            <ul id="menu-view-main" class="menu-list menu-view" aria-hidden="false">
+              <li><a href="/" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M9.5 16.5V20H7C5.343 20 4 18.657 4 17V10.538C4 9.573 4.465 8.666 5.249 8.102L10.249 4.508C11.295 3.757 12.705 3.757 13.751 4.508L18.751 8.102C19.535 8.666 20 9.573 20 10.538V17C20 18.657 18.657 20 17 20H14.5V16.5C14.5 15.119 13.381 14 12 14C10.619 14 9.5 15.119 9.5 16.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Home</span></a></li>
+              <li><a href="/blog.html" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M9 6C8.448 6 8 6.448 8 7C8 7.552 8.448 8 9 8V6ZM15 8C15.552 8 16 7.552 16 7C16 6.448 15.552 6 15 6V8ZM9 10C8.448 10 8 10.448 8 11C8 11.552 8.448 12 9 12V10ZM12 12C12.552 12 13 11.552 13 11C13 10.448 12.552 10 12 10V12ZM7 4H16V2H7V4ZM18 6V18H20V6H18ZM16 20H7V22H16V20ZM6 19V5H4V19H6ZM7 20C6.448 20 6 19.552 6 19H4C4 20.657 5.343 22 7 22V20ZM18 18C18 19.105 17.105 20 16 20V22C18.209 22 20 20.209 20 18H18ZM16 4C17.105 4 18 4.895 18 6H20C20 3.791 18.209 2 16 2V4ZM7 2C5.343 2 4 3.343 4 5H6C6 4.448 6.448 4 7 4V2ZM18 12V14H20V12H18ZM16 16H7V18H16V16ZM7 22H10V20H7V22ZM7 16C5.343 16 4 17.343 4 19H6C6 18.448 6.448 18 7 18V16ZM18 14C18 15.105 17.105 16 16 16V18C18.209 18 20 16.209 20 14H18ZM9 8H15V6H9V8ZM9 12H12V10H9V12Z" fill="currentColor"/></svg><span>BLOG</span></a></li>
+              <li><a href="/about.html" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M7 4H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 7.5H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.869 11H5.131C3.809 11 2.85 12.261 3.204 13.535L4.39 17.803C4.75 19.101 5.933 20 7.28 20H16.72C18.067 20 19.25 19.101 19.61 17.803L20.796 13.535C21.15 12.261 20.191 11 18.869 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>About</span></a></li>
+              <li><button id="menu-contact-trigger" type="button" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M16.737 19.654C15.361 20.507 13.738 21 12 21C7.029 21 3 16.971 3 12C3 7.029 7.029 3 12 3C16.971 3 21 7.029 21 12C21 13.926 20.043 15.915 17.81 15.713C15.973 15.546 14.651 13.874 14.912 12.048L15.427 8.5M14.858 12.467C14.559 14.596 12.807 16.109 10.944 15.848C9.082 15.586 7.814 13.648 8.114 11.52C8.413 9.391 10.165 7.878 12.027 8.14C13.89 8.401 15.157 10.339 14.858 12.467Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>More</span><svg class="menu-list-chevron" viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+            </ul>
+            <ul id="menu-view-connect" class="menu-list menu-view" aria-hidden="true">
+              <li id="menu-back-li"><button id="menu-back-trigger" type="button" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M10 6L4 12L10 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button></li>
+              <li><a href="/friend.html" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M16.737 19.654C15.361 20.507 13.738 21 12 21C7.029 21 3 16.971 3 12C3 7.029 7.029 3 12 3C16.971 3 21 7.029 21 12C21 13.926 20.043 15.915 17.81 15.713C15.973 15.546 14.651 13.874 14.912 12.048L15.427 8.5M14.858 12.467C14.559 14.596 12.807 16.109 10.944 15.848C9.082 15.586 7.814 13.648 8.114 11.52C8.413 9.391 10.165 7.878 12.027 8.14C13.89 8.401 15.157 10.339 14.858 12.467Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Friends</span></a></li>
+              <li><a href="/guestbook.html" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 4h16v13H8l-4 3V4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 8h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Guestbook</span></a></li>
+              <li><a href="/x.html" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M7 8h10M7 12h10M7 16h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Moments</span></a></li>
+              <li><a href="/archive/" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M5 4h14v4H5zM6 8v11h12V8M10 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Articles</span></a></li>
+              <li><a href="/read.html" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5v-13zM20 5.5C20 4.7 19.3 4 18.5 4H13v16h5.5c.8 0 1.5-.7 1.5-1.5v-13z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Books</span></a></li>
+              <li><a href="/map.html" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M12 21s-7-6.3-7-11a7 7 0 1 1 14 0c0 4.7-7 11-7 11z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg><span>Map</span></a></li>
+              <li><a href={`mailto:${SITE.email}`} class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Email</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script is:inline src="/theme/js/danny-menu.js?v=20270102g"></script>
+    <script is:inline src="/theme/js/last-read.js?v=20270102a"></script>
+    <script is:inline>
+      (function () {
+        var tip = document.createElement('div');
+        tip.className = 'd-rc-tip';
+        tip.textContent = 'Junyao';
+        document.body.appendChild(tip);
+        var timer = 0;
+        function hide() { tip.classList.remove('is-show'); }
+        document.addEventListener('contextmenu', function (e) {
+          var t = e.target;
+          if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+          e.preventDefault();
+          var x = Math.max(12, Math.min(e.clientX, window.innerWidth - tip.offsetWidth - 12));
+          var y = Math.max(12, Math.min(e.clientY, window.innerHeight - tip.offsetHeight - 12));
+          tip.style.left = x + 'px';
+          tip.style.top = y + 'px';
+          tip.classList.add('is-show');
+          clearTimeout(timer);
+          timer = setTimeout(hide, 1200);
+        }, { capture: true });
+        window.addEventListener('scroll', hide, { passive: true });
+        document.addEventListener('mousedown', function (e) {
+          if (e.button === 0) hide();
+        });
+      })();
+    </script>
+  </body>
+</html>

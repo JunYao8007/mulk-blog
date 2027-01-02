@@ -1,4 +1,4 @@
-/* 归档页「已读 / 刚才读到这里」：记录阅读进度，回到列表标记进度（行为同原站 last-read.js） */
+/* 「已读 / 刚才读到这里」：记录文章阅读进度，回到文章列表标记状态 */
 (function () {
   'use strict';
 
@@ -43,7 +43,7 @@
   }
 
   function isPost() {
-    return !!document.querySelector('#markdown-content[itemprop="articleBody"]');
+    return !!document.querySelector('[itemprop="articleBody"]');
   }
   function scrollInfo() {
     var doc = document.documentElement;
@@ -54,7 +54,7 @@
 
   function save() {
     if (!isPost() || Date.now() < suppressSaveUntil) return;
-    var titleEl = document.querySelector('#pjax-main h1') || document.querySelector('h1');
+    var titleEl = document.querySelector('h1');
     var info = scrollInfo();
     var rec = {
       path: normalize(location.pathname),
@@ -102,11 +102,11 @@
     });
     if (latestPath) readMap[latestPath] = latest;
 
-    var items = (root || document).querySelectorAll('li.recent-item, ul.post-rows > li');
+    var items = (root || document).querySelectorAll('[data-post-item]');
     items.forEach(function (item) {
-      var a = item.querySelector('a.recent-link[itemprop="url"]') || item.querySelector('a[href]');
+      var a = item.querySelector('a.d-post-link[href]');
       if (!a) return;
-      var slot = a.querySelector('.recent-badge-slot');
+      var slot = a.querySelector('.d-badge-slot');
       if (!slot) return;
 
       var path = normalize(a.getAttribute('href'));
@@ -162,11 +162,4 @@
     scrollTimer = setTimeout(save, 220);
   }, { passive: true });
   window.addEventListener('pagehide', save);
-
-  window.addEventListener('pjax:complete', function () {
-    restore();
-    save();
-    decorate(document);
-  });
-  window.addEventListener('loadmore:appended', function () { decorate(document); });
 })();
