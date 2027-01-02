@@ -228,7 +228,8 @@ img { max-width: 100%; display: block; }
 }
 .d-row + .d-row { margin-top: 12px; }
 .d-list { margin-top: 16px; display: flex; flex-direction: column; }
-.d-list--wide { gap: 28px; }
+.d-list--wide { gap: 16px; }
+.d-list--wide .d-row + .d-row { margin-top: 0; }
 .d-more {
   margin-top: 22px;
   display: inline-flex;
@@ -455,7 +456,7 @@ img { max-width: 100%; display: block; }
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.4;
   color: var(--foreground);
 }
@@ -623,7 +624,6 @@ img { max-width: 100%; display: block; }
 .d-bubble-body p:last-child { margin-bottom: 0; }
 .d-bubble-photos { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
 .d-bubble-time {
-  margin-left: auto;
   font-size: 11px;
   font-weight: 400;
   line-height: 1.4;

@@ -26,7 +26,7 @@ const fullTitle = title ? `${title} - ${SITE.title}` : SITE.title;
     <title>{fullTitle}</title>
     <link rel="icon" href="/theme/favicon.ico" />
     <link rel="preload" href="/theme/fonts/GeistVF.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/theme/css/danny.css?v=20270103b" />
+    <link rel="stylesheet" href="/theme/css/danny.css?v=20270103f" />
     {pageCss.map((href) => <link rel="stylesheet" href={href} />)}
   </head>
 
@@ -50,7 +50,7 @@ const fullTitle = title ? `${title} - ${SITE.title}` : SITE.title;
             <svg class="icon-default" viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M7 4H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 7.5H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.869 11H5.131C3.809 11 2.85 12.261 3.204 13.535L4.39 17.803C4.75 19.101 5.933 20 7.28 20H16.72C18.067 20 19.25 19.101 19.61 17.803L20.796 13.535C21.15 12.261 20.191 11 18.869 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <svg class="icon-active" viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M18.868 10C20.8517 10.0003 22.2886 11.8914 21.7577 13.8027L20.5731 18.0703C20.0922 19.8016 18.5154 20.9999 16.7186 21H7.27917C5.48235 21 3.9056 19.8016 3.42468 18.0703L2.24011 13.8027C1.7092 11.8913 3.14603 10.0003 5.12976 10H18.868Z" fill="currentColor"/><path d="M18.9989 6.5C19.5511 6.50007 19.9989 6.94776 19.9989 7.5C19.9989 8.05224 19.5511 8.49993 18.9989 8.5H4.9989C4.44661 8.5 3.9989 8.05228 3.9989 7.5C3.9989 6.94772 4.44661 6.5 4.9989 6.5H18.9989Z" fill="currentColor"/><path d="M16.9989 3C17.5511 3.00007 17.9989 3.44776 17.9989 4C17.9989 4.55224 17.5511 4.99993 16.9989 5H6.9989C6.44661 5 5.9989 4.55228 5.9989 4C5.9989 3.44772 6.44661 3 6.9989 3H16.9989Z" fill="currentColor"/></svg>
           </a>
-          <a href="/friend.html" aria-label="Friends" data-nav-href="/friend.html" data-tooltip="Friends">
+          <a href="/x.html" aria-label="Moments" data-nav-href="/x.html" data-tooltip="Moments">
             <svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M16.737 19.654C15.361 20.507 13.738 21 12 21C7.029 21 3 16.971 3 12C3 7.029 7.029 3 12 3C16.971 3 21 7.029 21 12C21 13.926 20.043 15.915 17.81 15.713C15.973 15.546 14.651 13.874 14.912 12.048L15.427 8.5M14.858 12.467C14.559 14.596 12.807 16.109 10.944 15.848C9.082 15.586 7.814 13.648 8.114 11.52C8.413 9.391 10.165 7.878 12.027 8.14C13.89 8.401 15.157 10.339 14.858 12.467Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           </a>
           <button id="menu-expand" type="button" aria-label="More" aria-expanded="false" data-tooltip="More">
@@ -68,13 +68,10 @@ const fullTitle = title ? `${title} - ${SITE.title}` : SITE.title;
             </ul>
             <ul id="menu-view-connect" class="menu-list menu-view" aria-hidden="true">
               <li id="menu-back-li"><button id="menu-back-trigger" type="button" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M10 6L4 12L10 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button></li>
-              <li><a href="/friend.html" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M16.737 19.654C15.361 20.507 13.738 21 12 21C7.029 21 3 16.971 3 12C3 7.029 7.029 3 12 3C16.971 3 21 7.029 21 12C21 13.926 20.043 15.915 17.81 15.713C15.973 15.546 14.651 13.874 14.912 12.048L15.427 8.5M14.858 12.467C14.559 14.596 12.807 16.109 10.944 15.848C9.082 15.586 7.814 13.648 8.114 11.52C8.413 9.391 10.165 7.878 12.027 8.14C13.89 8.401 15.157 10.339 14.858 12.467Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Friends</span></a></li>
+              <li><a href="/friend.html" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M9 15l6-6"/><path d="M11 6l.5-.5a3.536 3.536 0 0 1 5 5l-.5.5"/><path d="M13 18l-.5.5a3.536 3.536 0 0 1-5-5l.5-.5"/></svg><span>Friends</span></a></li>
               <li><a href="/guestbook.html" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 4h16v13H8l-4 3V4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 8h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Guestbook</span></a></li>
-              <li><a href="/x.html" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M7 8h10M7 12h10M7 16h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Moments</span></a></li>
               <li><a href="/archive/" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M5 4h14v4H5zM6 8v11h12V8M10 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Articles</span></a></li>
               <li><a href="/read.html" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5v-13zM20 5.5C20 4.7 19.3 4 18.5 4H13v16h5.5c.8 0 1.5-.7 1.5-1.5v-13z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Books</span></a></li>
-              <li><a href="/map.html" class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M12 21s-7-6.3-7-11a7 7 0 1 1 14 0c0 4.7-7 11-7 11z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg><span>Map</span></a></li>
-              <li><a href={`mailto:${SITE.email}`} class="menu-list-item"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Email</span></a></li>
             </ul>
           </div>
         </div>
